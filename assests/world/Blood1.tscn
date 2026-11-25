@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://buuv2474u4lq4"]
+
+[ext_resource type="PackedScene" uid="uid://dgew8qyb5gd4j" path="res://assests/world/blood_spattered.glb" id="1_pi1vm"]
+
+[node name="Sketchfab_Scene" unique_id=99584413 instance=ExtResource("1_pi1vm")]
