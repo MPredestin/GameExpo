@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2tedoqbiikju"]
+
+[ext_resource type="PackedScene" uid="uid://ruikcqkrofl6" path="res://assests/world/house and textures/modern_house_enviornment_2017.glb" id="1_56eoj"]
+
+[node name="Node3D" type="Node3D" unique_id=638946145]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1261106125 instance=ExtResource("1_56eoj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0067529455, 0.032128662, 0.0075295046)
