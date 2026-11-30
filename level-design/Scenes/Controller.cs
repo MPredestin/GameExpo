@@ -4,7 +4,7 @@ public partial class Controller : CharacterBody3D{
 	[Export] public float speed = 3.0f;
 	[Export] public float sprint = 5.0f;
 	[Export] public float jump = 3.0f;
-	[Export] public float delay = 0.6f;
+	[Export] public float delay = 0.1f;
 	[Export] public Node3D held;
 	
 	private AnimationPlayer animation;
