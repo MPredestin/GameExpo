@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Level Design"
+run/main_scene="uid://c7e624ovk5gbr"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

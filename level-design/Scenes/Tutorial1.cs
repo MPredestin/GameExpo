@@ -15,7 +15,7 @@ public partial class Tutorial1 : Area3D{
 		if(body is Controller){
 			tween?.Kill();
 			tween = CreateTween();
-			tween.TweenProperty(label, "transparency", 0.0f, 0.5f);
+			tween.TweenProperty(label, "transparency", 5.0f, 0.05f);
 		}
 	}
 	
