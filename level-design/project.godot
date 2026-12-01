@@ -28,6 +28,10 @@ project/assembly_name="Level Design"
 
 enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 up={

@@ -23,6 +23,8 @@
 [ext_resource type="BoxMesh" uid="uid://b2cib7qvg6yjb" path="res://new_box_mesh.tres" id="21_yoouu"]
 [ext_resource type="FontFile" uid="uid://didq3yfd64yu7" path="res://Text/Amatic-Bold.ttf" id="22_yoouu"]
 [ext_resource type="FontFile" uid="uid://defs1ep1glu4c" path="res://Text/AmaticSC-Regular.ttf" id="23_dhrae"]
+[ext_resource type="PackedScene" uid="uid://26pf158ihhyk" path="res://AssetsGameExpo/AssetsGameExpo/Environment/Forest/bench.glb" id="24_3k3wg"]
+[ext_resource type="PackedScene" uid="uid://cvnlhqtiwk8fx" path="res://antique_standing_mirror_DAE/antique_standing_mirror.dae" id="25_20u52"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_u27m2"]
 _shader_parameters = {
@@ -597,7 +599,7 @@ script = ExtResource("20_4fwjp")
 fade = NodePath("../Death/Fade")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Square6" unique_id=1697703353]
-transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.60045, -0.29063112, -34.232635)
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.60045, -0.29063112, -34.23265)
 mesh = ExtResource("21_yoouu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Square6" unique_id=1538310501]
@@ -703,5 +705,14 @@ theme_override_font_sizes/font_size = 32
 text = "Try again."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="bench" parent="." unique_id=695668712 instance=ExtResource("24_3k3wg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.626587, 0, -14.220354)
+
+[node name="bench2" parent="." unique_id=1791184545 instance=ExtResource("24_3k3wg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.214417, 0, -14.220354)
+
+[node name="antique_standing_mirror" parent="." unique_id=496445688 instance=ExtResource("25_20u52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -3)
 
 [editable path="Controller/Player"]
