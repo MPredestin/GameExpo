@@ -1332,7 +1332,7 @@ shape = SubResource("BoxShape3D_nfeiu")
 [node name="Bridge" parent="." unique_id=878649509 instance=ExtResource("22_bsa6u")]
 transform = Transform3D(-5.9010375e-08, 0, -1.8821211, 0, 1.35, 0, 1.35, 0, -8.227013e-08, -73.30267, 0.36335754, -120.85725)
 
-[node name="polySurface63" parent="Bridge" index="1" unique_id=1953917709]
+[node name="polySurface63" parent="Bridge" index="1" unique_id=621392456]
 material_override = SubResource("StandardMaterial3D_uyunw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Bridge/polySurface63" index="0" unique_id=1456658099]
@@ -1357,7 +1357,7 @@ held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
 [node name="Player" parent="Controller" unique_id=1920658429 instance=ExtResource("7_m2ss2")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
 
-[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1920658429, 563662569) index="0" unique_id=53999072]
+[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1920658429, 2129189211) index="0" unique_id=1444481632]
 transform = Transform3D(0.9994421, -0.033398293, 0, 0.033398293, 0.9994421, 0, 0, 0, 1, 0, 0, 0)
 bones/0/position = Vector3(-9.965944e-05, 0.069898054, -0.0015578619)
 bones/0/rotation = Quaternion(-0.0025692615, 0.00015906226, -0.02349888, 0.9997206)
@@ -1385,7 +1385,7 @@ bones/19/rotation = Quaternion(-0.024425924, -0.65055597, 0.09679958, 0.7528681)
 bones/20/rotation = Quaternion(0.010830931, -0.0031836643, 0.00152154, 0.9999352)
 bones/21/rotation = Quaternion(0.013540791, 0.0054621883, -0.050066844, 0.99863917)
 
-[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=822507876]
+[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=49130593]
 transform = Transform3D(0.99966615, -0.02034584, -0.015921637, 0.019933196, 0.9994719, -0.0256612, 0.016435333, 0.025335262, 0.9995439, 0.0003862429, 0.08933286, -0.0021691625)
 
 [node name="Hold" type="BoneAttachment3D" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="2" unique_id=2128386586]
@@ -1406,7 +1406,7 @@ shadow_enabled = true
 shadow_opacity = 0.4
 omni_attenuation = 1.5
 
-[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=1281941488]
+[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=1497595617]
 libraries/Movement = SubResource("AnimationLibrary_p2ccu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Controller" unique_id=1105625273]
@@ -1530,9 +1530,9 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=488430681]
-transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 38.985214, 0)
+transform = Transform3D(0.8660254, -0.4330127, 0.24999999, -0.3422807, -0.14894345, 0.9277175, -0.36447757, -0.88899714, -0.27720073, 0, 154.81085, 0)
 light_color = Color(0.6156863, 0.6862745, 0.8784314, 1)
-light_energy = 0.15
+light_energy = 0.7
 shadow_enabled = true
 
 [node name="Bush" type="MeshInstance3D" parent="." unique_id=880976617]
