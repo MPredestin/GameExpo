@@ -32,6 +32,10 @@ enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
 
 import/blender/enabled=false
 
+[global_group]
+
+mirrors=""
+
 [input]
 
 up={
