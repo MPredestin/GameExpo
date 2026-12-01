@@ -14,6 +14,7 @@ public partial class Controller : CharacterBody3D{
 	private Node3D pivot;
 	public bool candle = false;
 	private bool pickup = false;
+	public bool IsDying = false;
 
 	public override void _Ready(){
 		animation = GetNode<AnimationPlayer>("Player/AnimationPlayer");

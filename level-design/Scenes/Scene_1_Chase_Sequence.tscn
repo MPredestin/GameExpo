@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://dgbfv3fev6w" path="res://Pickup/CollectibleItem.cs" id="18_itwnv"]
 [ext_resource type="PackedScene" uid="uid://cn70a8xsosb0x" path="res://Shadows/bridge.fbx" id="22_bsa6u"]
 [ext_resource type="Texture2D" uid="uid://c7r61nj7hiyn8" path="res://Shadows/standardSurface1_Base_color.png" id="23_qo8df"]
+[ext_resource type="FontFile" uid="uid://defs1ep1glu4c" path="res://Text/AmaticSC-Regular.ttf" id="25_2ndj3"]
 [ext_resource type="Texture2D" uid="uid://dkaovuxapqqem" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/leaf.jpg" id="25_p6ipc"]
 [ext_resource type="ArrayMesh" uid="uid://c12hnyabvsudc" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/Bush fencing N211122.obj" id="26_2ndj3"]
 [ext_resource type="Script" uid="uid://dr4e71nw3io3y" path="res://Scenes/Burn.cs" id="27_p6ipc"]
@@ -31,7 +32,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
 
-[sub_resource type="Shader" id="Shader_klwgx"]
+[sub_resource type="Shader" id="Shader_p6ipc"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable.mono's StandardMaterial3D.
 
 shader_type spatial;
@@ -194,7 +195,7 @@ as_normal_map = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qsq5b"]
 render_priority = 0
-shader = SubResource("Shader_klwgx")
+shader = SubResource("Shader_p6ipc")
 shader_parameter/albedo = Color(0.09803922, 0.09803922, 0.09803922, 0.54901963)
 shader_parameter/albedo_texture_size = Vector2i(0, 0)
 shader_parameter/point_size = 1.0
@@ -1528,6 +1529,37 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="DeathMessage" type="Label" parent="Death/Fade" unique_id=2142888590]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99999994, 0.42446062, 0.18751979, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_gjv1c")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tryagain" type="Label" parent="Death/Fade" unique_id=552327778]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -526.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98670286, 0.0008460905, 0.21424136, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("25_2ndj3")
+theme_override_font_sizes/font_size = 32
+text = "Try again."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=488430681]
 transform = Transform3D(0.8660254, -0.4330127, 0.24999999, -0.3422807, -0.14894345, 0.9277175, -0.36447757, -0.88899714, -0.27720073, 0, 154.81085, 0)

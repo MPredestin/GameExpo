@@ -21,6 +21,8 @@
 [ext_resource type="Animation" uid="uid://dbluuy6eoflal" path="res://Player/Animations/Walk_Arm_Out.res" id="19_20u52"]
 [ext_resource type="Script" uid="uid://cy01cjih57ipx" path="res://Scenes/Shadow.cs" id="20_4fwjp"]
 [ext_resource type="BoxMesh" uid="uid://b2cib7qvg6yjb" path="res://new_box_mesh.tres" id="21_yoouu"]
+[ext_resource type="FontFile" uid="uid://didq3yfd64yu7" path="res://Text/Amatic-Bold.ttf" id="22_yoouu"]
+[ext_resource type="FontFile" uid="uid://defs1ep1glu4c" path="res://Text/AmaticSC-Regular.ttf" id="23_dhrae"]
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_u27m2"]
 _shader_parameters = {
@@ -485,7 +487,7 @@ spring_length = 4.5
 current = true
 
 [node name="Square2" type="Area3D" parent="." unique_id=1094245984 node_paths=PackedStringArray("fade")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.16877, 0, 5.879635)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.43676817, -50.16877, 0, -0.54930496)
 script = ExtResource("20_4fwjp")
 fade = NodePath("../Death/Fade")
 
@@ -519,6 +521,146 @@ transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09,
 polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
 material = SubResource("ShaderMaterial_20u52")
 
+[node name="Square4" type="Area3D" parent="." unique_id=985236006 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.43676817, -3.6567307, 0, -10.808348)
+script = ExtResource("20_4fwjp")
+fade = NodePath("../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Square4" unique_id=500369601]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.60045, -0.29063112, -34.232635)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Square4" unique_id=1843762436]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.553665, 0, -34.216866)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Square4" unique_id=1754153631]
+transform = Transform3D(-0.5, 4.371139e-08, 1.9106855e-15, 0, -2.1855694e-08, 0.5, 4.371139e-08, 0.5, 2.1855694e-08, 69.3839, 0.20726943, -45.816925)
+polygon = PackedVector2Array(-5.799291, -11.921047, -4.8380175, 0.3171425, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -7.758709, 73.27211, -7.060079, 76.3242, -6.3947845, 76.29666, -4.826852, 78.14102, -3.5353909, 78.44687, -2.6653585, 80.10519, -1.5790377, 81.04858, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 7.96929, -38.937244, 1.8891392, -39.079643, -6.3998218, -38.08773, -6.7410936, -31.687202, -8.736494, -30.518316, -8.89703, -26.130434, -7.308883, -25.343554, -6.8999257, -18.604492)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Square4" unique_id=1709609202]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.529716, -0.29063112, -63.231216)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Square4" unique_id=406672607]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.533607, 0, -63.22672)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Square4" unique_id=176324861]
+transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 67.959625, 0, -62.498398)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Square4" unique_id=1881785679]
+transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
+polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="Square5" type="Area3D" parent="." unique_id=985092881 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.43676817, -8.633762, 0, 42.956444)
+script = ExtResource("20_4fwjp")
+fade = NodePath("../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Square5" unique_id=1315708664]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.60045, -0.29063112, -34.232635)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Square5" unique_id=1880918340]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.553665, 0, -34.216866)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Square5" unique_id=1890088533]
+transform = Transform3D(-0.5, 4.371139e-08, 1.9106855e-15, 0, -2.1855694e-08, 0.5, 4.371139e-08, 0.5, 2.1855694e-08, 69.3839, 0.20726943, -45.816925)
+polygon = PackedVector2Array(-5.799291, -11.921047, -4.8380175, 0.3171425, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -7.758709, 73.27211, -7.060079, 76.3242, -6.3947845, 76.29666, -4.826852, 78.14102, -3.5353909, 78.44687, -2.6653585, 80.10519, -1.5790377, 81.04858, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 7.96929, -38.937244, 1.8891392, -39.079643, -6.3998218, -38.08773, -6.7410936, -31.687202, -8.736494, -30.518316, -8.89703, -26.130434, -7.308883, -25.343554, -6.8999257, -18.604492)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Square5" unique_id=2087272089]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.529716, -0.29063112, -63.231216)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Square5" unique_id=649387742]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.533607, 0, -63.22672)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Square5" unique_id=158251953]
+transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 67.959625, 0, -62.498398)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Square5" unique_id=1028294751]
+transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
+polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="Square6" type="Area3D" parent="." unique_id=1828984148 node_paths=PackedStringArray("fade")]
+transform = Transform3D(-4.371139e-08, 0, 0.43676817, 0, 1, 0, -1, 0, -1.9091743e-08, 74.93089, 0, 38.76829)
+script = ExtResource("20_4fwjp")
+fade = NodePath("../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Square6" unique_id=1697703353]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.60045, -0.29063112, -34.232635)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Square6" unique_id=1538310501]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.553665, 0, -34.216866)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Square6" unique_id=897568470]
+transform = Transform3D(-0.5, 4.371139e-08, 1.9106855e-15, 0, -2.1855694e-08, 0.5, 4.371139e-08, 0.5, 2.1855694e-08, 69.3839, 0.20726943, -45.816925)
+polygon = PackedVector2Array(-5.799291, -11.921047, -4.8380175, 0.3171425, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -7.758709, 73.27211, -7.060079, 76.3242, -6.3947845, 76.29666, -4.826852, 78.14102, -3.5353909, 78.44687, -2.6653585, 80.10519, -1.5790377, 81.04858, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 7.96929, -38.937244, 1.8891392, -39.079643, -6.3998218, -38.08773, -6.7410936, -31.687202, -8.736494, -30.518316, -8.89703, -26.130434, -7.308883, -25.343554, -6.8999257, -18.604492)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Square6" unique_id=2093759598]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.529716, -0.29063112, -63.231216)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Square6" unique_id=1437879058]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.533607, 0, -63.22672)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Square6" unique_id=564107149]
+transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 67.959625, 0, -62.498398)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Square6" unique_id=275381405]
+transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
+polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="Square3" type="Area3D" parent="." unique_id=1416742008 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.48385096, -52.89067, 0, 34.939423)
+script = ExtResource("20_4fwjp")
+fade = NodePath("../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Square3" unique_id=1864334912]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.60045, -0.29063112, -34.232635)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Square3" unique_id=628102899]
+transform = Transform3D(0.9013208, 0, 0, 0, 1, 0, 0, 0, 0.8838874, 43.553665, 0, -34.216866)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Square3" unique_id=78718702]
+transform = Transform3D(-0.5, 4.371139e-08, 1.9106855e-15, 0, -2.1855694e-08, 0.5, 4.371139e-08, 0.5, 2.1855694e-08, 69.3839, 0.20726943, -45.816925)
+polygon = PackedVector2Array(-5.799291, -11.921047, -4.8380175, 0.3171425, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -7.758709, 73.27211, -7.060079, 76.3242, -6.3947845, 76.29666, -4.826852, 78.14102, -3.5353909, 78.44687, -2.6653585, 80.10519, -1.5790377, 81.04858, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 7.96929, -38.937244, 1.8891392, -39.079643, -6.3998218, -38.08773, -6.7410936, -31.687202, -8.736494, -30.518316, -8.89703, -26.130434, -7.308883, -25.343554, -6.8999257, -18.604492)
+material = SubResource("ShaderMaterial_20u52")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Square3" unique_id=1926388932]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.529716, -0.29063112, -63.231216)
+mesh = ExtResource("21_yoouu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Square3" unique_id=1338257049]
+transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.533607, 0, -63.22672)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Square3" unique_id=816132912]
+transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 67.959625, 0, -62.498398)
+shape = SubResource("BoxShape3D_4fwjp")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Square3" unique_id=441958544]
+transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
+polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
+material = SubResource("ShaderMaterial_20u52")
+
 [node name="Death" type="CanvasLayer" parent="." unique_id=1141367935]
 layer = 10
 
@@ -530,5 +672,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="DeathMessage" type="Label" parent="Death/Fade" unique_id=1235984847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99999994, 0.42446062, 0.18751979, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("22_yoouu")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="tryagain" type="Label" parent="Death/Fade" unique_id=472429176]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -526.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98670286, 0.0008460905, 0.21424136, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("23_dhrae")
+theme_override_font_sizes/font_size = 32
+text = "Try again."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [editable path="Controller/Player"]
