@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://c7r61nj7hiyn8" path="res://Shadows/standardSurface1_Base_color.png" id="23_qo8df"]
 [ext_resource type="Texture2D" uid="uid://dkaovuxapqqem" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/leaf.jpg" id="25_p6ipc"]
 [ext_resource type="ArrayMesh" uid="uid://c12hnyabvsudc" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/Bush fencing N211122.obj" id="26_2ndj3"]
+[ext_resource type="Script" uid="uid://dr4e71nw3io3y" path="res://Scenes/Burn.cs" id="27_p6ipc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
@@ -385,7 +386,7 @@ shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bfiv3"]
-size = Vector3(1, 0.5352173, 0.34765625)
+size = Vector3(1, 0.5352173, 0.37252808)
 
 [sub_resource type="Shader" id="Shader_y7msu"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable.mono's StandardMaterial3D.
@@ -1534,21 +1535,28 @@ light_color = Color(0.6156863, 0.6862745, 0.8784314, 1)
 light_energy = 0.15
 shadow_enabled = true
 
-[node name="BUsh" type="MeshInstance3D" parent="." unique_id=880976617]
+[node name="Bush" type="MeshInstance3D" parent="." unique_id=880976617]
 transform = Transform3D(-8.7422775e-10, 0, 0.02, 0, 0.02, 0, -0.02, 0, -8.7422775e-10, -4.3435726, -0.06743717, -0.82205534)
 material_override = SubResource("StandardMaterial3D_qsq5b")
 mesh = ExtResource("26_2ndj3")
 surface_material_override/0 = SubResource("ShaderMaterial_4wcux")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="BUsh" unique_id=1880081351]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bush" unique_id=1880081351]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BUsh/StaticBody3D" unique_id=55732118]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bush/StaticBody3D" unique_id=55732118]
 transform = Transform3D(400, 0, 2.746674e-10, 0, 400, 0, -2.746674e-10, 0, 400, 0, 132.09229, 0)
 shape = SubResource("BoxShape3D_bfiv3")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="BUsh" unique_id=1655718324]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bush" unique_id=1655718324]
 transform = Transform3D(4.9999995, 0, 9.947598e-14, 0, 4.9999995, 0, -9.947598e-14, 0, 4.9999995, -2.1776142, 112.70061, -14.958023)
 mesh = SubResource("BoxMesh_d2fda")
+
+[node name="BrunBush" type="Area3D" parent="Bush" unique_id=864126375]
+script = ExtResource("27_p6ipc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bush/BrunBush" unique_id=296783699]
+transform = Transform3D(400, 0, 6.85759e-10, 0, 400, 0, -6.85759e-10, 0, 400, 0, 132.09229, 4.974365)
+shape = SubResource("BoxShape3D_bfiv3")
 
 [editable path="Bridge"]
 [editable path="Controller/Player"]
