@@ -1524,10 +1524,11 @@ light_energy = 16.0
 spot_range = 9.083196
 spot_angle = 34.64852
 
-[node name="InteractionArea" type="Area3D" parent="RvLampPost4" unique_id=1297863298 node_paths=PackedStringArray("light1", "light2")]
+[node name="InteractionArea" type="Area3D" parent="RvLampPost4" unique_id=1297863298 node_paths=PackedStringArray("light1", "light2", "lightBeam")]
 script = ExtResource("27_xmrbq")
 light1 = NodePath("../Light1")
 light2 = NodePath("../Light2")
+lightBeam = NodePath("../../Mirrors/StartMirror/BeamOrigin/LightBeam")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RvLampPost4/InteractionArea" unique_id=62180258]
 transform = Transform3D(10, 0, 4.7683716e-07, 0, 9.999999, 0, -4.7683716e-07, 0, 10, 0, 3.963612, 0)

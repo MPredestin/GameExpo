@@ -6,6 +6,7 @@ public partial class LampInteraction : Area3D
 	[Export] public SpotLight3D light1;
 	[Export] public SpotLight3D light2;
 	[Export] public bool startsOn = false;
+	[Export] public MeshInstance3D lightBeam;
 
 	private Label3D label;
 	private Tween tween;
@@ -76,15 +77,20 @@ public partial class LampInteraction : Area3D
 	}
 
 	private void UpdateLights()
+{
+	if (light1 != null)
 	{
-		if (light1 != null)
-		{
-			light1.Visible = lightIsOn;
-		}
-
-		if (light2 != null)
-		{
-			light2.Visible = lightIsOn;
-		}
+		light1.Visible = lightIsOn;
 	}
+
+	if (light2 != null)
+	{
+		light2.Visible = lightIsOn;
+	}
+
+	if (lightBeam != null)
+	{
+		lightBeam.Visible = lightIsOn;
+	}
+}
 }
