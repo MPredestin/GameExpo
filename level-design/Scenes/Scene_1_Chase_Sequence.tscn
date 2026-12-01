@@ -28,7 +28,7 @@
 [ext_resource type="ArrayMesh" uid="uid://c12hnyabvsudc" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/Bush fencing N211122.obj" id="26_2ndj3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
-size = Vector3(60.982, 1, 57.237)
+size = Vector3(60.595367, 1, 57.237)
 
 [sub_resource type="Shader" id="Shader_klwgx"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable.mono's StandardMaterial3D.
@@ -636,6 +636,10 @@ mesh = ExtResource("2_klwgx")
 transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -9.540469e-09, 58.533607, 0, -63.22672)
 shape = SubResource("BoxShape3D_nfj3x")
 
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=1933702293]
+transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 67.959625, 0, -62.498398)
+shape = SubResource("BoxShape3D_nfj3x")
+
 [node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=616795757]
 transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
 polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
@@ -664,7 +668,7 @@ shape = SubResource("BoxShape3D_nfj3x")
 
 [node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square3" unique_id=1169534805]
 transform = Transform3D(-2.1855694e-08, -0.5, -2.1855694e-08, 0, -2.1855694e-08, 0.5, -0.5, 2.1855694e-08, 9.553427e-16, 42.531586, 0.20726943, -4.7870903)
-polygon = PackedVector2Array(-8.143295, -24.91718, -8.140412, -18.18408, -8.357524, -10.816551, -5.997061, -9.469799, -6.144453, -3.5048866, -8.134597, -2.3810806, -8.37182, 3.6946716, -9.184223, 5.162796, -10.099781, 5.4093437, -11.72759, 7.475792, -18.151049, 14.754673, -18.27718, 21.439796, -15.580583, 25.988892, -12.910524, 28.111588, -11.566095, 32.0578, -4.3441925, 38.74566, -3.7320728, 42.272797, -2.1198282, 43.19611, -2.0658388, 59.21958, -3.9053564, 59.773994, -3.7537518, 64.45819, -6.1784544, 65.82499, -7.718262, 67.80424, -2.540598, 78.27909, -2.0484571, 85.82947, -2.082962, 89.06346, 1.6171818, 90.03505, 1.9157858, 70.49838, 1.9763145, -38.915855, 3.2149334, -61.64009, -9.073032, -58.200523, -7.6547775, -46.298943, -6.00404, -42.83521, -5.8446484, -38.161453, -8.258988, -36.266537, -8.376095, -30.919037)
+polygon = PackedVector2Array(-8.143295, -24.91718, -8.140412, -18.18408, -8.357524, -10.816551, -5.997061, -9.469799, -6.144453, -3.5048866, -8.134597, -2.3810806, -8.37182, 3.6946716, -9.184223, 5.162796, -10.099781, 5.4093437, -11.72759, 7.475792, -18.151049, 14.754673, -18.27718, 21.439796, -15.580583, 25.988892, -12.910524, 28.111588, -11.566095, 32.0578, -4.3441925, 38.74566, -3.7320728, 42.272797, -2.1198282, 43.19611, -2.0658388, 59.21958, -3.9053564, 59.773994, -3.7537518, 64.45819, -6.1784544, 65.82499, -7.718262, 67.80424, -9.734621, 69.24087, -10.178317, 71.18625, -12.232567, 73.98903, -6.1367254, 74.91126, 1.9157858, 70.49838, 1.9763145, -38.915855, 3.2149334, -61.64009, -9.073032, -58.200523, -7.6547775, -46.298943, -6.00404, -42.83521, -5.8446484, -38.161453, -8.258988, -36.266537, -8.376095, -30.919037)
 material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square4" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1990741215 node_paths=PackedStringArray("fade")]
@@ -679,6 +683,63 @@ mesh = ExtResource("2_klwgx")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square4" unique_id=1456346193]
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square15" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square4" unique_id=914208343 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.09851419, 0, 0, 0, 1, 0, 0, 0, 0.6218477, 10.078423, 0, 29.470097)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15" unique_id=939942729]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15" unique_id=529181220]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square16" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15" unique_id=1415703860 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.21253169, -37.487488, 0, -45.815117)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16" unique_id=1849815819]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16" unique_id=596989095]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square17" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16" unique_id=1752675518 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 1.3457597, -33.27948, 0, -44.11911)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16/Square17" unique_id=1014803977]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16/Square17" unique_id=1146048380]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square21" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16/Square17" unique_id=421169678 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.51718336, 0, 0, 0, 1.0000001, 0, 0, 0, 0.6194737, 37.759827, 0, 161.72124)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16/Square17/Square21" unique_id=368557329]
+transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16/Square17/Square21" unique_id=511390216]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square4/Square15/Square16/Square17/Square21" unique_id=86844597]
+transform = Transform3D(-5.0902145e-08, -0.4501291, -2.1855715e-08, 0, -1.9675767e-08, 0.5000005, -1.1645052, 1.9675767e-08, 9.553437e-16, 474.08398, 0.20726943, -253.97644)
+polygon = PackedVector2Array(-3.2191162, 1088.398, 3.3846436, 1133.5435, 9.79657, 1149.1069, 12.323303, 1180.5408, 17.733276, 1193.9392, 20.427551, 1223.5754, 40.941833, 1214.8064, 47.723816, 1264.3333, 65.648926, 1265.8323, 68.304504, 1226.781, 74.56586, 1218.959, 77.06305, 1165.9058, 92.893005, 1172.8552, 94.36871, 1141.5657, 102.37781, 1132.9595, 103.82593, 1091.3835, 119.48456, 1090.7678, 125.612, 1038.7122, 159.80196, 857.4573, 160.1262, 824.95337, 167.74788, 808.822, 172.15543, 770.3694, 169.78217, 626.9011, 103.50259, 184.18286, 74.5923, 176.28882, -38.240356, 231.14209, -69.289154, 910.1001, -55.53546, 914.2632, -50.9498, 963.18896, -42.87036, 968.6116, -41.757874, 1004.9175, -34.689575, 1011.6926, -31.411255, 1044.2612, -19.822998, 1051.3152, -14.217834, 1088.9199)
+material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square5" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=204741312 node_paths=PackedStringArray("fade")]
 transform = Transform3D(0.74687374, 0, 0, 0, 1, 0, 0, 0, 0.6455827, -135.54121, 0, -74.00982)
@@ -706,18 +767,93 @@ mesh = ExtResource("2_klwgx")
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
 
+[node name="Square18" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square6" unique_id=768881465 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.089842215, 0, 0, 0, 1, 0, 0, 0, 1.1756158, 74.43741, 0, -2.378601)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18" unique_id=721441257]
+transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18" unique_id=1837151931]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square19" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18" unique_id=1752982950 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.30807686, 49.867554, 0, -7.042034)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19" unique_id=1997426296]
+transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19" unique_id=774434544]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square20" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19" unique_id=2274538 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4039696, 52.720093, 0, -17.10617)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19/Square20" unique_id=2095539596]
+transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19/Square20" unique_id=2084336916]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19/Square20" unique_id=1345206978]
+transform = Transform3D(-5.0902134e-08, 0.4501291, 2.1855715e-08, 0, -1.9675765e-08, 0.5000005, 1.1645052, 1.9675761e-08, 9.553437e-16, -312.39526, 0.20726943, -193.68335)
+polygon = PackedVector2Array(67.68695, 727.0503, 70.63208, 763.8633, 82.27356, 768.0469, 87.87024, 798.3301, 100.44827, 796.8865, 105.49048, 826.3345, 111.387085, 835.49, 113.384155, 869.92725, 122.122894, 873.99756, 123.773346, 899.34644, 130.89767, 903.4426, 150.15778, 900.0891, 160.32883, 864.4988, 168.70126, 813.1821, 176.97354, 797.5813, 179.97021, 771.647, 187.27768, 769.8445, 187.11258, 741.2136, 196.90408, 725.12256, 198.8068, 669.40186, 205.05118, 663.12573, 208.3081, 637.42236, 103.50259, 184.18286, 74.5923, 176.28882, -111.09839, 326.208, -98.70465, 754.38184, -88.58948, 735.9226, -87.03198, 719.0176, -80.005066, 703.84155, -71.149475, 698.1865, -69.95233, 674.7283, -62.1463, 668.00977, -60.38507, 641.48755, -47.443176, 632.29297, -37.10968, 631.87964, -24.677979, 628.29956, -10.389709, 634.54956, 7.2187805, 631.3274, 25.112793, 669.3899, 41.643066, 664.57324, 52.781677, 686.5476, 60.414368, 730.38403)
+material = SubResource("ShaderMaterial_qsq5b")
+
 [node name="Square7" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=452165231 node_paths=PackedStringArray("fade")]
 transform = Transform3D(-5.05052e-08, 0, 0.65942025, 0, 1.4219458, 0, -1.1554244, 0, -2.8824175e-08, -81.119804, 0, 46.15403)
 script = ExtResource("1_itwnv")
 fade = NodePath("../../../Death/Fade")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square7" unique_id=1309869518]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+transform = Transform3D(1.1902918, 0, 0, 0, 1, 0, -7.1054274e-15, 0, 0.99999994, 43.08189, -0.36373922, -34.233673)
 mesh = ExtResource("2_klwgx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square7" unique_id=1157352361]
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square22" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square7" unique_id=516663249 node_paths=PackedStringArray("fade")]
+transform = Transform3D(-5.8584417e-09, 0, -0.5937314, 0, 0.7032617, 0, 0.23483711, 0, -4.547407e-08, 26.177628, 0.06878152, -18.21666)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square7/Square22" unique_id=1035217285]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 43.08191, -0.39458686, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square7/Square22" unique_id=1561143231]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square23" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square7/Square22" unique_id=2096423829 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.3062369, 0, 0, 0, 1, 0, 0, 0, 0.1902239, 75.7428, -0.10594046, -46.69624)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square7/Square22/Square23" unique_id=596687706]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square7/Square22/Square23" unique_id=1677090340]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square7/Square22/Square23" unique_id=782895048]
+transform = Transform3D(-5.0902134e-08, 0.4501291, 2.1855715e-08, 0, -1.9675765e-08, 0.5000005, 1.1645052, 1.9675761e-08, 9.553437e-16, -312.39526, 0.20726943, -193.68335)
+polygon = PackedVector2Array(51.50557, 490.7832, 66.474884, 548.96655, 77.45041, 573.2258, 80.35457, 623.39526, 86.012695, 632.77563, 95.28795, 704.96313, 103.03226, 747.5012, 108.59383, 807.48535, 112.92955, 814.0366, 113.43512, 893.7661, 119.34848, 912.43506, 120.07849, 947.3169, 125.20999, 957.6482, 127.05324, 1006.782, 135.00916, 999.0813, 139.06168, 958.9761, 146.55406, 915.7488, 151.14742, 866.94946, 159.80196, 857.4573, 160.1262, 824.95337, 167.74788, 808.822, 172.15543, 770.3694, 178.99805, 763.29175, 103.50259, 184.18286, 74.5923, 176.28882, -38.240356, 231.14209, -29.240387, 733.0166, -10.09668, 724.4883, -7.6243896, 676.3696, 2.6532898, 671.874, 7.2187805, 631.3274, 15.235016, 613.865, 20.710892, 581.96655, 29.699677, 578.011, 34.309753, 538.20605)
+material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square8" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=808710188 node_paths=PackedStringArray("fade")]
 transform = Transform3D(0.74687374, 0, 0, 0, 1, 0, 0, 0, 0.65942025, -109.442055, 0, 52.90004)
@@ -732,6 +868,11 @@ mesh = ExtResource("2_klwgx")
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
 
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square8" unique_id=279005574]
+transform = Transform3D(-5.0902134e-08, 0.45012906, 2.1855715e-08, 0, -1.9675765e-08, 0.5000005, 1.1645052, 1.9675769e-08, 9.553437e-16, 29.137962, 0.20726943, -29.900108)
+polygon = PackedVector2Array(-31.189154, -21.713898, -32.148308, -18.634705, -33.439278, -15.649231, -40.356876, 19.938538, -39.498074, 23.32692, -37.74315, 23.187607, -36.37179, 23.040482, -35.56117, 26.305588, -33.42778, 26.43428, -33.025314, 29.19339, -32.173553, 29.938354, -31.725754, 31.400421, -31.636871, 35.134262, -30.57101, 37.053375, -30.321974, 39.092804, -30.369846, 40.85257, -29.345772, 42.231247, -29.162495, 44.20787, -29.200405, 49.95674, -29.024708, 54.667572, -29.372532, 57.210968, -30.771229, 58.489532, -30.535198, 64.92151, -30.654778, 68.05263, -31.68639, 69.9971, -31.703968, 74.84665, -28.26884, 75.17912, 1.9763145, -38.915855, 3.2149334, -61.64009, -10.239855, -63.64862, -9.947872, -57.95041, -12.75452, -56.65207, -12.706112, -52.976837, -15.279858, -51.204803, -15.75325, -44.0542, -20.115528, -35.524994, -22.46017, -30.214508, -24.89607, -24.500458, -26.701561, -22.881683)
+material = SubResource("ShaderMaterial_qsq5b")
+
 [node name="Square9" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1470478865 node_paths=PackedStringArray("fade")]
 transform = Transform3D(0.2247393, 0, 0, 0, 1, 0, 0, 0, 0.20580108, -58.523464, 0, 17.96384)
 script = ExtResource("1_itwnv")
@@ -745,18 +886,23 @@ mesh = ExtResource("2_klwgx")
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
 
-[node name="Square10" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=370748916 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.10977311, 0, 0, 0, 1, 0, 0, 0, 0.20580108, -54.56064, 0, 13.705921)
+[node name="Square10" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square9" unique_id=370748916 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.48844644, 0, 0, 0, 1, 0, 0, 0, 1, 17.63298, 0, -20.689491)
 script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
+fade = NodePath("../../../../Death/Fade")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square10" unique_id=1721400356]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square9/Square10" unique_id=1721400356]
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
 mesh = ExtResource("2_klwgx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square10" unique_id=651316360]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square9/Square10" unique_id=651316360]
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square9/Square10" unique_id=1605361999]
+transform = Transform3D(-8.093618e-08, 1.8165984, 2.1855717e-08, 0, -7.9406036e-08, 0.50000054, 1.851604, 7.9406036e-08, 9.553438e-16, 42.531525, 0.20726943, -4.7870903)
+polygon = PackedVector2Array(-31.189154, -21.713898, -32.148308, -18.634705, -33.439278, -15.649231, -33.8183, -12.2655945, -34.470604, -8.914337, -36.684246, -6.57724, -36.556496, 0.24526978, -36.576088, 4.269821, -34.357296, 8.708221, -33.845783, 15.216888, -31.646072, 19.090683, -29.286797, 22.630493, -28.625164, 25.742905, -26.402487, 29.244827, -26.300646, 35.65776, -24.067425, 36.86203, -23.546673, 40.57437, -21.423653, 41.89363, -20.897068, 44.85942, -18.752434, 46.679306, -18.269375, 50.696747, -15.700987, 53.019547, -15.45941, 60.342316, -13.659613, 62.235428, -13.10936, 69.409225, -12.824989, 74.264786, -12.979946, 100.83525, -10.3338375, 97.23064, 1.9763145, -38.915855, 3.2149334, -61.64009, -10.239855, -63.64862, -10.454039, -59.229736, -12.75452, -56.65207, -12.706112, -52.976837, -15.279858, -51.204803, -15.75325, -44.0542, -20.115528, -35.524994, -22.46017, -30.214508, -24.89607, -24.500458, -26.701561, -22.881683)
+material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square11" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=812220471 node_paths=PackedStringArray("fade")]
 transform = Transform3D(0.15485635, 0, 0, 0, 1, 0, 0, 0, 0.23069184, -73.1387, 0, 1.411602)
@@ -771,174 +917,80 @@ mesh = ExtResource("2_klwgx")
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
 
+[node name="Square24" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square11" unique_id=796037518 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.30623692, 0, 0, 0, 1, 0, 0, 0, 1.0831298, -8.686462, 0.006545663, 8.806467)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square11/Square24" unique_id=418791832]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 43.08191, -0.29063112, -34.233677)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square11/Square24" unique_id=342041657]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square29" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square11" unique_id=2055332413 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.73735845, 0, 0, 0, 1, 0, 0, 0, 1, -4.6742554, 0, 13.851918)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square11/Square29" unique_id=558478555]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square11/Square29" unique_id=1532958735]
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square11/Square29" unique_id=91315870]
+transform = Transform3D(-5.0902134e-08, 0.45012906, 2.1855715e-08, 0, -1.9675765e-08, 0.5000005, 1.1645052, 1.9675769e-08, 9.553437e-16, 29.137962, 0.20726943, -29.900108)
+polygon = PackedVector2Array(7.485902, -73.166504, 5.2574873, -87.88623, -4.3910856, -86.4292, -9.691793, -92.08716, -13.680834, -72.567505, -20.770306, -73.859375, -26.147816, -77.47754, -35.966114, -71.84595, -37.86087, -53.372925, -41.1161, -53.860474, -43.195156, -51.771484, -44.89448, -38.9834, -47.46351, -28.947266, -50.70986, -11.137085, -53.725437, 2.7165527, -53.821655, 18.946045, -57.76776, 47.105103, -9.5201645, 268.74597, -9.083218, 256.35754, -5.8246603, 247.9419, -5.04473, 233.60376, -2.0772848, 226.80713, -0.251791, 212.16724, 5.874875, 203.8656, 6.8581038, 193.2815, 9.406147, 189.4939, 9.51762, 172.09973, 12.924328, 166.42627, 13.2284775, 133.02295, 18.268318, 112.75769, 20.725515, 58.041626, 24.515596, 51.47522, 23.867378, 2.8553467, 24.475365, -33.484985, 21.587791, -38.92688, 20.583298, -53.600464, 17.689598, -58.682617, 17.021639, -71.86133)
+material = SubResource("ShaderMaterial_qsq5b")
+
 [node name="Square12" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=2105516550 node_paths=PackedStringArray("fade")]
 transform = Transform3D(0.15485635, 0, 0, 0, 1, 0, 0, 0, 0.23069184, -70.07573, 0, -13.263258)
 script = ExtResource("1_itwnv")
 fade = NodePath("../../../Death/Fade")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square12" unique_id=1074216312]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+transform = Transform3D(1.190292, 0, 0, 0, 1, 0, 0, 0, 1, 43.08191, -0.29063112, -34.23367)
 mesh = ExtResource("2_klwgx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square12" unique_id=861896636]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+transform = Transform3D(1.190292, 0, 0, 0, 1, 0, 0, 0, 1, 43.02011, 0, -34.21584)
 shape = SubResource("BoxShape3D_nfj3x")
 
-[node name="Square13" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1207976029 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.20703349, 0, 0, 0, 1, 0, 0, 0, 0.21638331, -73.708336, 0, -26.578161)
+[node name="Square13" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square12" unique_id=1207976029 node_paths=PackedStringArray("fade")]
+transform = Transform3D(1.336939, 0, 0, 0, 1, 0, 0, 0, 0.93797565, -23.457916, 0, -57.717274)
 script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
+fade = NodePath("../../../../Death/Fade")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square13" unique_id=761489413]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square12/Square13" unique_id=761489413]
+transform = Transform3D(1.1902918, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 43.08188, -0.2906311, -34.233673)
+mesh = ExtResource("2_klwgx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square12/Square13" unique_id=782417446]
+transform = Transform3D(1.1902918, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 43.02014, 0, -34.215836)
+shape = SubResource("BoxShape3D_nfj3x")
+
+[node name="Square14" type="Area3D" parent="Shadow Environment/Shadows_Squares/Square12/Square13" unique_id=2080056343 node_paths=PackedStringArray("fade")]
+transform = Transform3D(0.3358652, 0, 0, 0, 0.99999994, 0, 0, 0, 0.66814214, -15.404205, 0, -15.91893)
+script = ExtResource("1_itwnv")
+fade = NodePath("../../../../../Death/Fade")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square12/Square13/Square14" unique_id=1604197007]
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
 mesh = ExtResource("2_klwgx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square13" unique_id=782417446]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square12/Square13/Square14" unique_id=993275868]
 transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
 
-[node name="Square14" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=2080056343 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.06953535, 0, 0, 0, 1, 0, 0, 0, 0.14457482, -76.89752, 0, -30.022757)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square14" unique_id=1604197007]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square14" unique_id=993275868]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square15" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=914208343 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.09851419, 0, 0, 0, 1, 0, 0, 0, 0.54452944, -67.05125, 0, -33.221825)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square15" unique_id=939942729]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square15" unique_id=529181220]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square16" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1415703860 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.09851419, 0, 0, 0, 1, 0, 0, 0, 0.11572976, -70.74429, 0, -58.169506)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square16" unique_id=1849815819]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square16" unique_id=596989095]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square17" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1752675518 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.09851419, 0, 0, 0, 1, 0, 0, 0, 0.15574446, -74.02279, 0, -63.275394)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square17" unique_id=1014803977]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square17" unique_id=1146048380]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square18" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=768881465 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.06710079, 0, 0, 0, 1, 0, 0, 0, 0.7752248, -85.95024, 0, -38.72509)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square18" unique_id=721441257]
-transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square18" unique_id=1837151931]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square19" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1752982950 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.06710079, 0, 0, 0, 1, 0, 0, 0, 0.23882884, -82.604095, 0, -44.18425)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square19" unique_id=1997426296]
-transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square19" unique_id=774434544]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square20" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=2274538 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.06710079, 0, 0, 0, 1, 0, 0, 0, 0.09647958, -79.06653, 0, -48.269695)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square20" unique_id=2095539596]
-transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square20" unique_id=2084336916]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square21" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=421169678 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.050949894, 0, 0, 0, 1, 0, 0, 0, 0.09647958, -70.30292, 0, -38.088215)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square21" unique_id=368557329]
-transform = Transform3D(1.1710823, 0, 0, 0, 1, 0, 0, 0, 1, 43.081894, -0.29063112, -34.23368)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square21" unique_id=511390216]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.515167, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square22" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=516663249 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.15485635, 0, 0, 0, 1, 0, 0, 0, 0.68601173, -93.13223, 0.09780359, 15.907763)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square22" unique_id=1035217285]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square22" unique_id=1561143231]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square23" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=2096423829 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.04742273, 0, 0, 0, 1, 0, 0, 0, 0.13049583, -81.40299, 0.09460986, -16.126408)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square23" unique_id=596687706]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square23" unique_id=1677090340]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
-
-[node name="Square24" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=796037518 node_paths=PackedStringArray("fade")]
-transform = Transform3D(0.04742273, 0, 0, 0, 1, 0, 0, 0, 0.24986917, -74.48386, 0.006545663, 3.443182)
-script = ExtResource("1_itwnv")
-fade = NodePath("../../../Death/Fade")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square24" unique_id=418791832]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
-mesh = ExtResource("2_klwgx")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square24" unique_id=342041657]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
-shape = SubResource("BoxShape3D_nfj3x")
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square12/Square13/Square14" unique_id=1668177185]
+transform = Transform3D(-5.090213e-08, 0.45012903, 2.1855714e-08, 0, -1.9675763e-08, 0.5000004, 1.1645051, 1.9675769e-08, 9.553437e-16, 29.13794, 0.20726942, -29.9001)
+polygon = PackedVector2Array(14.202484, -74.14551, 7.688492, -92.09912, -1.383255, -93.18848, -13.680834, -72.567505, -15.697754, -46.468994, -26.832275, -31.089844, -28.937134, -16.20166, -29.346436, 22.93042, -33.42395, 34.593018, -35.572235, 68.362305, -46.096893, 93.41528, -52.045074, 121.63086, -58.389008, 152.84888, -63.40213, 191.78809, -69.81442, 218.6333, -72.94469, 238.15796, -87.41557, 245.81055, -89.47862, 277.3606, -75.696335, 388.3772, -24.410873, 427.26196, 110.55369, 278.60864, 138.28253, 120.13306, 132.1193, 47.73169, 121.436424, 49.512207, 116.51382, 90.32471, 109.40528, 126.32959, 103.28494, 157.93994, 103.50259, 184.18286, 74.5923, 176.28882, 51.828903, 182.01465, 50.20993, 150.58179, 44.86635, 144.25342, 43.89067, 120.42822, 37.317276, 92.0686, 32.82852, 79.07544, 31.480225, 54.512695, 27.966736, 47.31201, 26.390778, -5.195801, 21.155151, -17.38623, 20.320557, -39.281982)
+material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square25" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=250619878 node_paths=PackedStringArray("fade")]
 transform = Transform3D(0.19801857, 0, 0, 0, 1, 0, 0, 0, 0.18592077, -72.82833, -0.019389987, -3.9171433)
@@ -959,11 +1011,11 @@ script = ExtResource("1_itwnv")
 fade = NodePath("../../../Death/Fade")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square26" unique_id=308194272]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.783318, -0.29063112, -34.23368)
 mesh = ExtResource("2_klwgx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square26" unique_id=1985899586]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.020115, 0, -34.215836)
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 42.790012, 0, -34.215836)
 shape = SubResource("BoxShape3D_nfj3x")
 
 [node name="Square27" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=261909520 node_paths=PackedStringArray("fade")]
@@ -1016,7 +1068,6 @@ material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="CSGPolygon3D2" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Polygon" unique_id=1561154035]
 transform = Transform3D(-2.1855694e-08, 0.5, 2.1855694e-08, 0, -2.1855694e-08, 0.5, 0.5, 2.1855694e-08, 9.553427e-16, -13.600925, 0.20726943, -28.295029)
-visible = false
 polygon = PackedVector2Array(-3.208313, -26.988747, -2.5035167, -18.973564, -3.1443129, -11.027042, -2.6829739, -7.1095963, -1.1852608, -5.3847313, -1.1176109, -0.70923615, -0.7519355, 3.001274, -1.4343686, 5.4317055, -2.8939672, 7.0866165, -2.4886975, 20.559387, -3.1439338, 27.927612, -2.5674953, 33.460526, -3.2676277, 40.178764, -2.4978385, 43.50786, -2.2280436, 54.134293, -2.8560104, 55.30706, -3.1737938, 58.849197, -3.4210076, 75.80533, -2.1357203, 79.20095, -0.6481042, 79.389206, 1.9763145, -38.915855, 0.42385197, -38.252357, -0.5551605, -37.4328, -0.537941, -36.314377, -1.1703572, -34.89377, -1.8548694, -34.019608, -3.0098338, -32.83402, -2.8529606, -29.07947)
 material = SubResource("ShaderMaterial_qsq5b")
 
@@ -1457,7 +1508,7 @@ shadow_opacity = 0.4
 omni_attenuation = 1.5
 
 [node name="CameraController" type="Node3D" parent="." unique_id=404680407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95036817, -0.05494404, 0.77329373)
+transform = Transform3D(0.39940763, 0, 0, 0, 1, 0, 0, 0, 1, 4.684491, -0.05494404, 0.77329373)
 
 [node name="Turn" type="Area3D" parent="CameraController" unique_id=67905138]
 script = ExtResource("16_t3m1i")
