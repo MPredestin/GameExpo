@@ -38,10 +38,10 @@ size = Vector3(0.710083, 1, 1)
 size = Vector3(0.74365234, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bfiv3"]
-size = Vector3(0.7705078, 1, 1)
+size = Vector3(0.7705078, 1, 0.8614502)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jxunx"]
-size = Vector3(0.7480469, 1, 0.95947266)
+size = Vector3(0.5756836, 1, 0.81274414)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s0j0k"]
 size = Vector3(0.68566895, 1, 1)
@@ -78,6 +78,7 @@ size = Vector3(0.5076904, 1, 0.45092773)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fjd14"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q77bn"]
+size = Vector3(0.84069824, 1, 0.7889404)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fvj68"]
 
@@ -439,10 +440,10 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 [sub_resource type="BoxShape3D" id="BoxShape3D_sqbv4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_poy5i"]
-radius = 0.32128906
+radius = 0.28759766
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sqbv4"]
-radius = 0.46875
+radius = 0.8618164
 height = 1.8481445
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmrbq"]
@@ -827,7 +828,7 @@ transform = Transform3D(-2.9999776, 0, -0.011572361, 0, 3, 0, 0.011572361, 0, -2
 [node name="StaticBody3D" type="StaticBody3D" parent="Forest Obstacles/RockA5" unique_id=470705830]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Forest Obstacles/RockA5/StaticBody3D" unique_id=463621617]
-transform = Transform3D(1, 0, 4.656613e-10, 0, 0.99999964, 0, -4.656613e-10, 0, 1, -0.11474514, 0, 0)
+transform = Transform3D(1, 0, 4.656613e-10, 0, 0.99999964, 0, -4.656613e-10, 0, 1, -0.11474514, 0, -0.0692749)
 shape = SubResource("BoxShape3D_bfiv3")
 
 [node name="RockA9" parent="Forest Obstacles" unique_id=326942487 instance=ExtResource("1_gjl5r")]
@@ -836,7 +837,7 @@ transform = Transform3D(-2.9999776, 0, -0.009858812, 0, 3, 0, 0.011572361, 0, -2
 [node name="StaticBody3D" type="StaticBody3D" parent="Forest Obstacles/RockA9" unique_id=669175000]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Forest Obstacles/RockA9/StaticBody3D" unique_id=167865360]
-transform = Transform3D(1, 0, 1.9324943e-08, 0, 1, 0, -2.3283064e-09, 0, 1.0000001, -0.12597656, 0, 0.020263791)
+transform = Transform3D(1, 0, 3.981404e-08, 0, 1, 0, -2.3283064e-09, 0, 1.0000001, -0.039797783, 0, -0.05310023)
 shape = SubResource("BoxShape3D_jxunx")
 
 [node name="RockA7" parent="Forest Obstacles" unique_id=1693992048 instance=ExtResource("1_gjl5r")]
@@ -951,6 +952,7 @@ transform = Transform3D(-4.6749043, 0, 0.5660268, 0, 3, 0, -1.0119027, 0, -2.614
 [node name="StaticBody3D" type="StaticBody3D" parent="Forest Obstacles/RockC5" unique_id=1398716009]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Forest Obstacles/RockC5/StaticBody3D" unique_id=18930408]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 0, 0, 1.0000001, -0.07964659, 0, -0.105529785)
 shape = SubResource("BoxShape3D_q77bn")
 
 [node name="RockC6" parent="Forest Obstacles" unique_id=1767436980 instance=ExtResource("3_btekc")]
@@ -1331,261 +1333,655 @@ shape = SubResource("BoxShape3D_sqbv4")
 [node name="Mirror" parent="Mirrors" unique_id=1897826839 instance=ExtResource("25_20u52")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 35.895706, 0, -13.061043)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror" unique_id=1890019912]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror" unique_id=1890019912 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror/StaticBody3D" unique_id=1328347768]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror" unique_id=1185548061]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror" unique_id=128288277]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
+position2 = 10.0
+position3 = -45.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror/Area3D" unique_id=1392028825]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror/Area3D" unique_id=26728470]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror/Area3D" unique_id=1851140675]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror" unique_id=2043238279 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror/BeamOrigin" unique_id=832744141]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror/BeamOrigin" unique_id=1107202030]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror4" parent="Mirrors" unique_id=1243012838 instance=ExtResource("25_20u52")]
 transform = Transform3D(0.038538422, 0, -0.9992572, 0, 1, 0, 0.9992572, 0, 0.038538422, 24.946896, 0, -12.794822)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror4" unique_id=285498365]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror4" unique_id=285498365 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror4/StaticBody3D" unique_id=229637873]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror4" unique_id=1001641693]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror4" unique_id=786911002]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror4/Area3D" unique_id=126649162]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror4/Area3D" unique_id=2054221134]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror4/Area3D" unique_id=1888787212]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror4" unique_id=48361209 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror4/BeamOrigin" unique_id=329020949]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror4/BeamOrigin" unique_id=450215775]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror5" parent="Mirrors" unique_id=523283426 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 37.409187, 0, -3.847859)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror5" unique_id=1205425849]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror5" unique_id=1205425849 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror5/StaticBody3D" unique_id=1806100363]
-transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
+transform = Transform3D(1.0000038, 0, -5.960294e-08, 0, 1, 0, 5.960294e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror5" unique_id=616905343]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror5" unique_id=1315045843]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
+position1 = 25.0
+position2 = 10.0
+position3 = -17.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror5/Area3D" unique_id=1069506641]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror5/Area3D" unique_id=1683276888]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror5/Area3D" unique_id=1833248083]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror5" unique_id=994100986 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+isSource = true
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror5/BeamOrigin" unique_id=1742947681]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror5/BeamOrigin" unique_id=1481981788]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror6" parent="Mirrors" unique_id=697995046 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28.892271, 0, -2.5460362)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror6" unique_id=982229928]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror6" unique_id=982229928 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror6/StaticBody3D" unique_id=421158567]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror6" unique_id=1997264386]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror6" unique_id=1812185760]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
+position2 = -33.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror6/Area3D" unique_id=412575862]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror6/Area3D" unique_id=2123878502]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror6/Area3D" unique_id=1520534273]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror6" unique_id=769327379 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror6/BeamOrigin" unique_id=148052604]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror6/BeamOrigin" unique_id=1646099639]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror7" parent="Mirrors" unique_id=146928776 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 29.373352, 0, -0.09179518)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror7" unique_id=1629097378]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror7" unique_id=1629097378 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror7/StaticBody3D" unique_id=503163967]
-transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
+transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, -0.09895017, 0, -0.11170006)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Mirrors/Mirror7/StaticBody3D" unique_id=1931296556]
-transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_poy5i")
-
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror7" unique_id=1050442322]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror7" unique_id=5146799]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror7/Area3D" unique_id=1685963742]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror7/Area3D" unique_id=162773012]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror7/Area3D" unique_id=2067762811]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror7" unique_id=1525866293 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror7/BeamOrigin" unique_id=1281824432]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror7/BeamOrigin" unique_id=1996079935]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror11" parent="Mirrors" unique_id=1248450241 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 41.438507, 0, 5.693201)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror11" unique_id=668481500]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror11" unique_id=668481500 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror11/StaticBody3D" unique_id=2122923567]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror11" unique_id=1578161038]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror11" unique_id=942876008]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
+position3 = -79.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror11/Area3D" unique_id=400279341]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror11/Area3D" unique_id=1580109454]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror11/Area3D" unique_id=145759016]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror11" unique_id=613336165 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror11/BeamOrigin" unique_id=2086235778]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror11/BeamOrigin" unique_id=23555056]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror8" parent="Mirrors" unique_id=473128802 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.857645, 0, -6.684654)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror8" unique_id=634525655]
-transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror8" unique_id=634525655 groups=["mirrors"]]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, -0.17129707)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror8/StaticBody3D" unique_id=1312896918]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0.019526482, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror8" unique_id=1752875662]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror8" unique_id=122611451]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror8/Area3D" unique_id=773736890]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror8/Area3D" unique_id=2021246642]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror8/Area3D" unique_id=1097575139]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror8" unique_id=1493262028 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror8/BeamOrigin" unique_id=758311604]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror8/BeamOrigin" unique_id=1932410930]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror9" parent="Mirrors" unique_id=471411089 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26.482935, 0, 5.2474103)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror9" unique_id=15183484]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror9" unique_id=15183484 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror9/StaticBody3D" unique_id=850612282]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror9" unique_id=1057596181]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror9" unique_id=239643613]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror9/Area3D" unique_id=1571237464]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror9/Area3D" unique_id=1641378375]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror9/Area3D" unique_id=133474885]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror9" unique_id=2106769777 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror9/BeamOrigin" unique_id=712218614]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror9/BeamOrigin" unique_id=1853140840]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror10" parent="Mirrors" unique_id=1709116541 instance=ExtResource("25_20u52")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 41.69812, 0, 11.691516)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror10" unique_id=1835778746]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror10" unique_id=1835778746 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror10/StaticBody3D" unique_id=877488314]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror10" unique_id=2045122227]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror10" unique_id=245363448]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror10/Area3D" unique_id=1164093471]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror10/Area3D" unique_id=495658468]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror10/Area3D" unique_id=1963751059]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror10" unique_id=2090285881 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror10/BeamOrigin" unique_id=151601913]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror10/BeamOrigin" unique_id=1128227973]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror12" parent="Mirrors" unique_id=306633011 instance=ExtResource("25_20u52")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 40.147022, -0.08733189, -0.4772725)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror12" unique_id=2069445824]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror12" unique_id=2069445824 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror12/StaticBody3D" unique_id=1854053981]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror12" unique_id=1994478759]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror12" unique_id=2117210159]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror12/Area3D" unique_id=1745374102]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror12/Area3D" unique_id=1821775091]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror12/Area3D" unique_id=1739248521]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror12" unique_id=123872571 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror12/BeamOrigin" unique_id=732780940]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror12/BeamOrigin" unique_id=1190179371]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror18" parent="Mirrors" unique_id=2034314238 instance=ExtResource("25_20u52")]
 transform = Transform3D(0.039961554, 0, -0.99920124, 0, 1, 0, 0.99920124, 0, 0.039961554, 35.223892, -0.08733189, 3.8272722)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror18" unique_id=1289305955]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror18" unique_id=1289305955 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror18/StaticBody3D" unique_id=1717773999]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror18" unique_id=1201924139]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror18" unique_id=1075686764]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror18/Area3D" unique_id=219822631]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror18/Area3D" unique_id=1661314960]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror18/Area3D" unique_id=1832044703]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror18" unique_id=670178224 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror18/BeamOrigin" unique_id=2030454174]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror18/BeamOrigin" unique_id=1733109457]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror13" parent="Mirrors" unique_id=788321622 instance=ExtResource("25_20u52")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.835552, 0.024052262, 13.376434)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror13" unique_id=137426536]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror13" unique_id=137426536 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror13/StaticBody3D" unique_id=1946663568]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror13" unique_id=1135078788]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror13" unique_id=1765951073]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror13/Area3D" unique_id=442580707]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror13/Area3D" unique_id=77582936]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror13/Area3D" unique_id=193488879]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror13" unique_id=213053624 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror13/BeamOrigin" unique_id=1023453068]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror13/BeamOrigin" unique_id=1533306802]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror14" parent="Mirrors" unique_id=365736682 instance=ExtResource("25_20u52")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.187447, 0.092324495, 11.191126)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror14" unique_id=1518551816]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror14" unique_id=1518551816 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror14/StaticBody3D" unique_id=933635228]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror14" unique_id=2096089580]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror14" unique_id=381585309]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror14/Area3D" unique_id=1375815164]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror14/Area3D" unique_id=859520361]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror14/Area3D" unique_id=1005837984]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror14" unique_id=824444929 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror14/BeamOrigin" unique_id=1376897931]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror14/BeamOrigin" unique_id=602674384]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror15" parent="Mirrors" unique_id=1071545574 instance=ExtResource("25_20u52")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.036617, -0.09914088, 15.106229)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror15" unique_id=1247515622]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror15" unique_id=1247515622 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror15/StaticBody3D" unique_id=1183579937]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror15" unique_id=1746369149]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror15" unique_id=831742285]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror15/Area3D" unique_id=792764307]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror15/Area3D" unique_id=1218495059]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror15/Area3D" unique_id=1017700083]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror15" unique_id=953737942 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror15/BeamOrigin" unique_id=1451842915]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror15/BeamOrigin" unique_id=1880578078]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror16" parent="Mirrors" unique_id=1071041644 instance=ExtResource("25_20u52")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.884605, -0.019212484, 13.412129)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror16" unique_id=896317864]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror16" unique_id=896317864 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror16/StaticBody3D" unique_id=632555429]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror16" unique_id=539591]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror16" unique_id=197303782]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror16/Area3D" unique_id=627997087]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror16/Area3D" unique_id=1731522587]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror16/Area3D" unique_id=1038524600]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror16" unique_id=1686713060 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror16/BeamOrigin" unique_id=39345968]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror16/BeamOrigin" unique_id=1139405236]
+target_position = Vector3(0, 0, -50)
 
 [node name="StartMirror" parent="Mirrors" unique_id=496445688 instance=ExtResource("25_20u52")]
 transform = Transform3D(-0.8439776, 0, -0.53637844, 0, 1, 0, 0.53637844, 0, -0.8439776, 41.85122, 0, -12.493167)
@@ -1600,6 +1996,8 @@ shape = SubResource("CapsuleShape3D_poy5i")
 [node name="Area3D" type="Area3D" parent="Mirrors/StartMirror" unique_id=1166025991]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
 script = ExtResource("26_2q4sg")
+position2 = -90.0
+position3 = -30.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/StartMirror/Area3D" unique_id=398340781]
 transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
@@ -1621,6 +2019,7 @@ script = ExtResource("27_p03xk")
 lightBeam = NodePath("LightBeam")
 rayCast = NodePath("RayCast3D")
 mirrorBody = NodePath("../StaticBody3D")
+isSource = true
 
 [node name="LightBeam" type="MeshInstance3D" parent="Mirrors/StartMirror/BeamOrigin" unique_id=1619021929]
 transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
@@ -1676,53 +2075,133 @@ target_position = Vector3(0, 0, -50)
 [node name="Mirror17" parent="Mirrors" unique_id=1237419455 instance=ExtResource("25_20u52")]
 transform = Transform3D(-0.077673025, 0, 0.99697894, 0, 1, 0, -0.99697894, 0, -0.077673025, 46.219868, 0, 7.663763)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror17" unique_id=973980987]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror17" unique_id=973980987 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror17/StaticBody3D" unique_id=1971881650]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror17" unique_id=2073690465]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror17" unique_id=2658381]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror17/Area3D" unique_id=1177818699]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror17/Area3D" unique_id=79568829]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror17/Area3D" unique_id=2060035021]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror17" unique_id=1859536453 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror17/BeamOrigin" unique_id=801210687]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror17/BeamOrigin" unique_id=835445639]
+target_position = Vector3(0, 0, -50)
 
 [node name="Mirror3" parent="Mirrors" unique_id=639893132 instance=ExtResource("25_20u52")]
 transform = Transform3D(0.99970454, 0, 0.024307854, 0, 1, 0, -0.024307854, 0, 0.99970454, 42.368176, 0, -4.3900223)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror3" unique_id=880783611]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/Mirror3" unique_id=880783611 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror3/StaticBody3D" unique_id=1490689843]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/Mirror3" unique_id=201318727]
+[node name="Area3D" type="Area3D" parent="Mirrors/Mirror3" unique_id=846797152]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
+position2 = -4.0
+position3 = 36.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror3/Area3D" unique_id=92246757]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/Mirror3/Area3D" unique_id=702471083]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, -0.07883072, 0.9282322, -0.09908676)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/Mirror3/Area3D" unique_id=1557241825]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/Mirror3" unique_id=1362505685 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/Mirror3/BeamOrigin" unique_id=1440355457]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/Mirror3/BeamOrigin" unique_id=91879945]
+target_position = Vector3(0, 0, -50)
 
 [node name="End Mirror" parent="Mirrors" unique_id=1904288498 instance=ExtResource("25_20u52")]
 transform = Transform3D(-0.48975492, 0, -0.87186015, 0, 1, 0, 0.87186015, 0, -0.48975492, 24.401283, 0, 0.034138203)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/End Mirror" unique_id=1786070945]
+[node name="StaticBody3D" type="StaticBody3D" parent="Mirrors/End Mirror" unique_id=1786070945 groups=["mirrors"]]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0.9387275, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/End Mirror/StaticBody3D" unique_id=2115844127]
 transform = Transform3D(1.0000038, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000038, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_poy5i")
 
-[node name="Area3D" type="Area3D" parent="Mirrors/End Mirror" unique_id=1858434254]
+[node name="Area3D" type="Area3D" parent="Mirrors/End Mirror" unique_id=1243128257]
 transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("26_2q4sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/End Mirror/Area3D" unique_id=104772370]
-transform = Transform3D(1.0000063, 0, -1.1175871e-07, 0, 1, 0, 1.1175871e-07, 0, 1.0000063, 0, 0.9282322, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mirrors/End Mirror/Area3D" unique_id=1121482498]
+transform = Transform3D(1.0000064, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1.0000064, 0.3215599, 0.9282322, -0.27588177)
 shape = SubResource("CapsuleShape3D_sqbv4")
+
+[node name="Label3D" type="Label3D" parent="Mirrors/End Mirror/Area3D" unique_id=1034996685]
+transform = Transform3D(0.20000005, 0, 2.2351742e-08, 0, 0.2, 0, -2.2351742e-08, 0, 0.20000005, 0.1270752, 0.7201965, -0.14036942)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.8, 0.52156866, 0.34117648, 1)
+text = "E to inspect"
+font = ExtResource("22_yoouu")
+font_size = 356
+outline_size = 64
+
+[node name="BeamOrigin" type="Marker3D" parent="Mirrors/End Mirror" unique_id=2086596093 node_paths=PackedStringArray("lightBeam", "rayCast", "mirrorBody")]
+transform = Transform3D(0.9999999, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, 0, 0.9999999, -0.005718231, 1.1531916, -0.06536484)
+script = ExtResource("27_p03xk")
+lightBeam = NodePath("LightBeam")
+rayCast = NodePath("RayCast3D")
+mirrorBody = NodePath("../../StartMirror/StaticBody3D")
+
+[node name="LightBeam" type="MeshInstance3D" parent="Mirrors/End Mirror/BeamOrigin" unique_id=2036388550]
+transform = Transform3D(0.40000013, 0, 4.7683716e-07, 0, 0.4, 0, -5.9604645e-08, 0, 10.000004, 0, 0, -2.5006104)
+mesh = SubResource("BoxMesh_jd7gx")
+script = ExtResource("26_rc52o")
+
+[node name="RayCast3D" type="RayCast3D" parent="Mirrors/End Mirror/BeamOrigin" unique_id=1279915087]
+target_position = Vector3(0, 0, -50)
 
 [node name="RvLampPost4" type="MeshInstance3D" parent="." unique_id=1810931256]
 transform = Transform3D(-0.114360705, 0, -0.111900076, 0, 0.16, 0, 0.111900076, 0, -0.114360705, 43.090656, 0, -12.698139)
