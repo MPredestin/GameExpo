@@ -1,6 +1,6 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://b2cib7qvg6yjb"]
 
-[sub_resource type="Shader" id="Shader_y7msu"]
+[sub_resource type="Shader" id="Shader_klwgx"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable.mono's StandardMaterial3D.
 
 shader_type spatial;
@@ -154,16 +154,16 @@ _uv.xz = water_pos;
 }
 "
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_poy5i"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p6ipc"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bsa6u"]
-noise = SubResource("FastNoiseLite_poy5i")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2ndj3"]
+noise = SubResource("FastNoiseLite_p6ipc")
 seamless = true
 as_normal_map = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jpsia"]
 render_priority = 0
-shader = SubResource("Shader_y7msu")
+shader = SubResource("Shader_klwgx")
 shader_parameter/albedo = Color(0.09803922, 0.09803922, 0.09803922, 0.54901963)
 shader_parameter/albedo_texture_size = Vector2i(0, 0)
 shader_parameter/point_size = 1.0
@@ -171,10 +171,10 @@ shader_parameter/roughness = 0.0
 shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
 shader_parameter/specular = 0.5
 shader_parameter/metallic = 0.0
-shader_parameter/texture_refraction = SubResource("NoiseTexture2D_bsa6u")
+shader_parameter/texture_refraction = SubResource("NoiseTexture2D_2ndj3")
 shader_parameter/refraction = 0.05
 shader_parameter/refraction_texture_channel = Vector4(1, 0, 0, 0)
-shader_parameter/texture_normal = SubResource("NoiseTexture2D_bsa6u")
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_2ndj3")
 shader_parameter/normal_scale = 1.000000807500001
 shader_parameter/wave_amplitude = 0.05
 shader_parameter/wave_frequency = 5.0
