@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://0ecitf33x12t"]
+
+[ext_resource type="PackedScene" uid="uid://cy5hlfewatorl" path="res://AssetsGameExpo/AssetsGameExpo/Blood/small_blood_splatter.glb" id="1_u0qdu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhmmd"]
+albedo_color = Color(0.5882353, 0.03137255, 0.03137255, 1)
+
+[node name="Sketchfab_Scene" unique_id=1750409895 instance=ExtResource("1_u0qdu")]
+
+[node name="Object_2" parent="Sketchfab_model/blood splatter_floor_obj_cleaner_materialmerger_gles" parent_id_path=PackedInt32Array(1953809546) index="0" unique_id=1803072732]
+surface_material_override/0 = SubResource("StandardMaterial3D_nhmmd")
