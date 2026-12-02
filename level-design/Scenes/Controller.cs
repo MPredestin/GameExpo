@@ -86,6 +86,9 @@ public partial class Controller : CharacterBody3D{
 		await ToSignal(animation, AnimationPlayer.SignalName.AnimationFinished);
 		held.Show();
 		candle = true;
+		Tween turn = CreateTween();
+		turn.TweenProperty(pivot, "rotation:y", pivot.Rotation.Y + Mathf.Pi, 1.5f);
+		await ToSignal(turn, Tween.SignalName.Finished);
 		pickup = false;
 	}
 }

@@ -25,9 +25,12 @@
 [ext_resource type="PackedScene" uid="uid://cn70a8xsosb0x" path="res://Shadows/bridge.fbx" id="22_bsa6u"]
 [ext_resource type="Texture2D" uid="uid://c7r61nj7hiyn8" path="res://Shadows/standardSurface1_Base_color.png" id="23_qo8df"]
 [ext_resource type="FontFile" uid="uid://defs1ep1glu4c" path="res://Text/AmaticSC-Regular.ttf" id="25_2ndj3"]
+[ext_resource type="Script" uid="uid://b11ufcaq6rqv4" path="res://Scenes/Turn2.cs" id="25_4wcux"]
 [ext_resource type="Texture2D" uid="uid://dkaovuxapqqem" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/leaf.jpg" id="25_p6ipc"]
 [ext_resource type="ArrayMesh" uid="uid://c12hnyabvsudc" path="res://3280d9b48bb3457dcbd6c0e1f76a9dba/Bush fencing N211122/Bush fencing N211122.obj" id="26_2ndj3"]
 [ext_resource type="Script" uid="uid://dr4e71nw3io3y" path="res://Scenes/Burn.cs" id="27_p6ipc"]
+[ext_resource type="Script" uid="uid://bl0q5lp1jlgue" path="res://Scenes/ShadowEnemy.cs" id="29_5cyhg"]
+[ext_resource type="PackedScene" uid="uid://brde0212htsh8" path="res://Enemy/Enemy.fbx" id="30_4wcux"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
@@ -220,6 +223,9 @@ shader_parameter/uv1_scale = Vector3(0.51, 0.51, 0.51)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5cyhg"]
+size = Vector3(72.136024, 1, 60.825043)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8pv2h"]
 
@@ -589,6 +595,207 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 material = SubResource("ShaderMaterial_28uit")
 size = Vector3(70.49321, 44.11487, 22.692383)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k5kcx"]
+
+[sub_resource type="Shader" id="Shader_klwgx"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable.mono's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_always, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform sampler2D texture_refraction : filter_linear_mipmap, repeat_enable;
+uniform float refraction : hint_range(-1.0, 1.0, 0.001);
+uniform vec4 refraction_texture_channel;
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
+
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(-16.0, 16.0);
+varying vec3 uv1_triplanar_pos;
+
+uniform float wave_amplitude : hint_range(0.0, 10.0) = 0.05;
+uniform float wave_frequency : hint_range(0.1, 500.0) = 5.0;
+uniform float wave_speed : hint_range(0.0, 100.0) = 1.0;
+
+uniform float ripple_frequency : hint_range(0.1, 100.0) = 15.0;
+uniform float ripple_speed : hint_range(0.0, 20.0) = 5.0;
+uniform float ripple_amplitude : hint_range(0.0, 1.0) = 0.06;
+uniform vec2 ripple_center = vec2(0.0, 0.0);
+
+
+uniform float uv1_blend_sharpness : hint_range(0.0, 150.0, 0.001);
+varying vec3 uv1_power_normal;
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	vec3 normal = MODEL_NORMAL_MATRIX * NORMAL;
+
+	TANGENT = vec3(0.0, 0.0, -1.0) * abs(normal.x);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.y);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.z);
+	TANGENT = inverse(MODEL_NORMAL_MATRIX) * normalize(TANGENT);
+
+	BINORMAL = vec3(0.0, 1.0, 0.0) * abs(normal.x);
+	BINORMAL += vec3(0.0, 0.0, -1.0) * abs(normal.y);
+	BINORMAL += vec3(0.0, 1.0, 0.0) * abs(normal.z);
+	BINORMAL = inverse(MODEL_NORMAL_MATRIX) * normalize(BINORMAL);
+
+	// UV1 Triplanar: Enabled (with World Triplanar)
+	uv1_power_normal = pow(abs(normal), vec3(uv1_blend_sharpness));
+	uv1_triplanar_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz * uv1_scale + uv1_offset + TIME*0.05;
+	uv1_power_normal /= dot(uv1_power_normal, vec3(1.0));
+	uv1_triplanar_pos *= vec3(1.0, -1.0, 1.0);
+}
+
+vec4 triplanar_texture(sampler2D p_sampler, vec3 p_weights, vec3 p_triplanar_pos) {
+	vec4 samp = vec4(0.0);
+	samp += texture(p_sampler, p_triplanar_pos.xy) * p_weights.z;
+	samp += texture(p_sampler, p_triplanar_pos.xz) * p_weights.y;
+	samp += texture(p_sampler, p_triplanar_pos.zy * vec2(-1.0, 1.0)) * p_weights.x;
+	return samp;
+}
+
+void fragment() {
+	
+	// Original triplanar coordinates
+vec3 _uv = uv1_triplanar_pos;
+
+// Water surface coordinates (X and Z)
+vec2 water_pos = _uv.xz;
+
+// Direction from ripple origin
+vec2 delta = water_pos - ripple_center;
+
+// Distance from ripple origin
+float dist = length(delta);
+
+// Normalize direction
+vec2 direction = delta / max(dist, 0.001);
+
+// Generate traveling circular waves
+float ripple = sin(dist * ripple_frequency - TIME * ripple_speed);
+
+// Distort texture coordinates radially
+water_pos += direction * ripple * ripple_amplitude;
+
+// Apply distorted coordinates
+_uv.xz = water_pos;
+	
+	
+	vec4 albedo_tex = triplanar_texture(texture_albedo, uv1_power_normal, _uv);
+	
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	// Add subtle brightness variation from the ripples
+	ALBEDO *= 0.95 + ripple * 0.05;
+
+	float metallic_tex = dot(triplanar_texture(texture_metallic, uv1_power_normal, _uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	
+
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(triplanar_texture(texture_roughness, uv1_power_normal, _uv), roughness_texture_channel);
+	ROUGHNESS = clamp(
+    roughness_tex * roughness + ripple * 0.08,
+    0.0,
+    1.0
+);
+
+	// Normal Map: Enabled
+	NORMAL_MAP = triplanar_texture(texture_normal, uv1_power_normal, _uv).rgb;
+	NORMAL_MAP_DEPTH = normal_scale;
+
+	// Refraction: Enabled (with normal map texture)
+	vec3 unpacked_normal = NORMAL_MAP;
+	unpacked_normal.xy = unpacked_normal.xy * 2.0 - 1.0;
+	unpacked_normal.z = sqrt(max(0.0, 1.0 - dot(unpacked_normal.xy, unpacked_normal.xy)));
+	vec3 ref_normal = normalize(mix(
+			NORMAL,
+			TANGENT * unpacked_normal.x + BINORMAL * unpacked_normal.y + NORMAL * unpacked_normal.z,
+			NORMAL_MAP_DEPTH));
+	vec2 ref_ofs = SCREEN_UV - ref_normal.xy * dot(triplanar_texture(texture_refraction, uv1_power_normal, _uv), refraction_texture_channel) * refraction;
+
+	float ref_amount = 1.0 - albedo.a * albedo_tex.a;
+
+	float refraction_depth_tex = textureLod(depth_texture, ref_ofs, 0.0).r;
+	vec4 ndc = OUTPUT_IS_SRGB ? vec4(vec3(SCREEN_UV, refraction_depth_tex) * 2.0 - 1.0, 1.0) : vec4(SCREEN_UV * 2.0 - 1.0, refraction_depth_tex, 1.0);
+	vec4 refraction_view_pos = INV_PROJECTION_MATRIX * ndc;
+	refraction_view_pos.xyz /= refraction_view_pos.w;
+
+	// If the depth buffer is lower then the model's Z position, use the refracted UV, otherwise use the normal screen UV.
+	// At low depth differences, decrease refraction intensity to avoid sudden discontinuities.
+	EMISSION += textureLod(screen_texture, mix(SCREEN_UV, ref_ofs, smoothstep(0.0, 1.0, VERTEX.z - refraction_view_pos.z)), ROUGHNESS * 8.0).rgb * ref_amount * EXPOSURE;
+	ALBEDO *= 1.0 - ref_amount;
+	// Force transparency on the material (required for refraction).
+	ALPHA = 1.0;
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sxcpx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_f3l6p"]
+noise = SubResource("FastNoiseLite_sxcpx")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5c072"]
+render_priority = 0
+shader = SubResource("Shader_klwgx")
+shader_parameter/albedo = Color(0.09803922, 0.09803922, 0.09803922, 0.54901963)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/texture_refraction = SubResource("NoiseTexture2D_f3l6p")
+shader_parameter/refraction = 0.05
+shader_parameter/refraction_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_f3l6p")
+shader_parameter/normal_scale = 1.000000807500001
+shader_parameter/wave_amplitude = 0.05
+shader_parameter/wave_frequency = 5.0
+shader_parameter/wave_speed = 1.0
+shader_parameter/ripple_frequency = 8.0
+shader_parameter/ripple_speed = 2.0
+shader_parameter/ripple_amplitude = 0.04
+shader_parameter/ripple_center = Vector2(0, 0)
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.51, 0.51, 0.51)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_glja8"]
+material = SubResource("ShaderMaterial_5c072")
+top_radius = 2.0
+bottom_radius = 2.0
+height = 0.5
+radial_segments = 32
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ttml"]
+size = Vector3(9.755859, 1, 3.010254)
+
 [node name="Forest Scene" type="Node3D" unique_id=956368932]
 
 [node name="Shadow Environment" type="Node3D" parent="." unique_id=1691938006]
@@ -609,7 +816,7 @@ shape = SubResource("BoxShape3D_nfj3x")
 
 [node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square1" unique_id=372821748]
 transform = Transform3D(-2.1855694e-08, -0.5, -2.1855694e-08, 0, -2.1855694e-08, 0.5, -0.5, 2.1855694e-08, 9.553427e-16, 42.531586, 0.20726943, -4.7870903)
-polygon = PackedVector2Array(-4.3362093, -28.051628, -4.018586, -19.374855, -3.785398, -11.753883, -4.2571774, -6.0227737, -4.028282, 3.1108704, -2.545988, 3.7891388, -2.5464206, 9.776657, -4.1801434, 10.850868, -4.0404882, 13.213158, -2.4370031, 14.132454, -2.3380117, 25.828968, -4.3242826, 27.854645, -4.1059422, 29.792297, -3.8805556, 32.81891, -4.196449, 35.51057, -3.5342097, 36.97719, -2.2580023, 38.739353, -2.1198282, 43.19611, -2.3758497, 69.89906, -3.596456, 70.396225, -4.2688556, 72.5652, -3.993062, 74.93423, -4.054008, 77.03943, -2.540598, 78.27909, -2.0484571, 85.82947, -2.082962, 89.06346, 1.6171818, 90.03505, 1.9157858, 70.49838, 1.9763145, -38.915855, 1.8839779, -41.691696, -16.094345, -41.305077, -14.683272, -37.767525, -10.156357, -38.448868, -5.712261, -38.472534, -4.1626925, -37.361427, -4.6229134, -32.51715)
+polygon = PackedVector2Array(-4.3362093, -28.051628, -4.018586, -19.374855, -3.785398, -11.753883, -4.2571774, -6.0227737, -4.028282, 3.1108704, -2.545988, 3.7891388, -2.5464206, 9.776657, -4.1801434, 10.850868, -4.0404882, 13.213158, -2.4370031, 14.132454, -2.3380117, 25.828968, -4.3242826, 27.854645, -4.1059422, 29.792297, -3.8805556, 32.81891, -4.196449, 35.51057, -3.5342097, 36.97719, -2.2580023, 38.739353, -2.1198282, 43.19611, -2.3758497, 69.89906, -3.596456, 70.396225, -4.2688556, 72.5652, -3.993062, 74.93423, -4.054008, 77.03943, -2.540598, 78.27909, -2.0484571, 85.82947, -2.082962, 89.06346, 6.1404724, 90.30969, 5.8422346, 71.22895, 5.2424498, -38.804672, 5.5874014, -42.21045, -16.094345, -41.305077, -14.683272, -37.767525, -10.156357, -38.448868, -5.712261, -38.472534, -4.1626925, -37.361427, -4.6229134, -32.51715)
 material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square2" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=2138789896 node_paths=PackedStringArray("fade")]
@@ -627,7 +834,7 @@ shape = SubResource("BoxShape3D_nfj3x")
 
 [node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=1849776088]
 transform = Transform3D(-0.5, 4.371139e-08, 1.9106855e-15, 0, -2.1855694e-08, 0.5, 4.371139e-08, 0.5, 2.1855694e-08, 69.3839, 0.20726943, -45.816925)
-polygon = PackedVector2Array(-5.799291, -11.921047, -4.8380175, 0.3171425, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -7.758709, 73.27211, -7.060079, 76.3242, -6.3947845, 76.29666, -4.826852, 78.14102, -3.5353909, 78.44687, -2.6653585, 80.10519, -1.5790377, 81.04858, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 7.96929, -38.937244, 1.8891392, -39.079643, -6.3998218, -38.08773, -6.7410936, -31.687202, -8.736494, -30.518316, -8.89703, -26.130434, -7.308883, -25.343554, -6.8999257, -18.604492)
+polygon = PackedVector2Array(-5.799291, -11.921047, -4.8380175, 0.3171425, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -7.758709, 73.27211, -7.060079, 76.3242, -6.3947845, 76.29666, -4.826852, 78.14102, -3.5353909, 78.44687, -2.6653585, 80.10519, -1.5790377, 81.04858, -0.9880028, 83.836075, 0.97883224, 84.76347, 10.481022, 36.57894, 7.96929, -38.937244, 1.8891392, -39.079643, -6.3998218, -38.08773, -6.7410936, -31.687202, -8.736494, -30.518316, -8.89703, -26.130434, -7.308883, -25.343554, -6.8999257, -18.604492)
 material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=1059464476]
@@ -639,8 +846,8 @@ transform = Transform3D(-3.789144e-09, 0, 0.2182605, 0, 1, 0, -0.086685516, 0, -
 shape = SubResource("BoxShape3D_nfj3x")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=1933702293]
-transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 67.959625, 0, -62.498398)
-shape = SubResource("BoxShape3D_nfj3x")
+transform = Transform3D(-0.12017281, 0, -1.3179529e-08, 0, 1, 0, 7.3391986e-09, 0, -0.08570948, 68.41565, 0, -62.65216)
+shape = SubResource("BoxShape3D_5cyhg")
 
 [node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=616795757]
 transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
@@ -653,7 +860,7 @@ script = ExtResource("1_itwnv")
 fade = NodePath("../../../Death/Fade")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Shadow Environment/Shadows_Squares/Square3" unique_id=315131532]
-transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1, 43.08189, -0.29063112, -34.233673)
+transform = Transform3D(1.1902919, 0, 0, 0, 1, 0, 0, 0, 1.089628, 43.08189, -0.29063112, -34.233673)
 mesh = ExtResource("2_klwgx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Shadow Environment/Shadows_Squares/Square3" unique_id=2018878939]
@@ -810,7 +1017,7 @@ shape = SubResource("BoxShape3D_nfj3x")
 
 [node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square6/Square18/Square19/Square20" unique_id=1345206978]
 transform = Transform3D(-5.0902134e-08, 0.4501291, 2.1855715e-08, 0, -1.9675765e-08, 0.5000005, 1.1645052, 1.9675761e-08, 9.553437e-16, -312.39526, 0.20726943, -193.68335)
-polygon = PackedVector2Array(67.68695, 727.0503, 70.63208, 763.8633, 82.27356, 768.0469, 87.87024, 798.3301, 100.44827, 796.8865, 105.49048, 826.3345, 111.387085, 835.49, 113.384155, 869.92725, 122.122894, 873.99756, 123.773346, 899.34644, 130.89767, 903.4426, 150.15778, 900.0891, 160.32883, 864.4988, 168.70126, 813.1821, 176.97354, 797.5813, 179.97021, 771.647, 187.27768, 769.8445, 187.11258, 741.2136, 196.90408, 725.12256, 198.8068, 669.40186, 205.05118, 663.12573, 208.3081, 637.42236, 103.50259, 184.18286, 74.5923, 176.28882, -111.09839, 326.208, -98.70465, 754.38184, -88.58948, 735.9226, -87.03198, 719.0176, -80.005066, 703.84155, -71.149475, 698.1865, -69.95233, 674.7283, -62.1463, 668.00977, -60.38507, 641.48755, -47.443176, 632.29297, -37.10968, 631.87964, -24.677979, 628.29956, -10.389709, 634.54956, 7.2187805, 631.3274, 25.112793, 669.3899, 41.643066, 664.57324, 52.781677, 686.5476, 60.414368, 730.38403)
+polygon = PackedVector2Array(67.68695, 727.0503, 70.63208, 763.8633, 82.27356, 768.0469, 87.87024, 798.3301, 100.44827, 796.8865, 105.49048, 826.3345, 111.387085, 835.49, 113.384155, 869.92725, 122.122894, 873.99756, 123.773346, 899.34644, 130.89767, 903.4426, 150.15778, 900.0891, 160.32883, 864.4988, 168.70126, 813.1821, 176.97354, 797.5813, 179.97021, 771.647, 187.27768, 769.8445, 187.11258, 741.2136, 196.90408, 725.12256, 198.8068, 669.40186, 205.05118, 663.12573, 208.3081, 637.42236, 103.50259, 184.18286, 74.5923, 176.28882, -111.09839, 326.208, -104.55084, 764.80566, -88.58948, 735.9226, -87.03198, 719.0176, -80.005066, 703.84155, -71.149475, 698.1865, -69.95233, 674.7283, -62.1463, 668.00977, -60.38507, 641.48755, -47.443176, 632.29297, -37.10968, 631.87964, -24.677979, 628.29956, -10.389709, 634.54956, 7.2187805, 631.3274, 25.112793, 669.3899, 41.643066, 664.57324, 52.781677, 686.5476, 60.414368, 730.38403)
 material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square7" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=452165231 node_paths=PackedStringArray("fade")]
@@ -1333,7 +1540,7 @@ shape = SubResource("BoxShape3D_nfeiu")
 [node name="Bridge" parent="." unique_id=878649509 instance=ExtResource("22_bsa6u")]
 transform = Transform3D(-5.9010375e-08, 0, -1.8821211, 0, 1.35, 0, 1.35, 0, -8.227013e-08, -73.30267, 0.36335754, -120.85725)
 
-[node name="polySurface63" parent="Bridge" index="1" unique_id=621392456]
+[node name="polySurface63" parent="Bridge" index="1" unique_id=1953917709]
 material_override = SubResource("StandardMaterial3D_uyunw")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Bridge/polySurface63" index="0" unique_id=1456658099]
@@ -1358,39 +1565,14 @@ held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
 [node name="Player" parent="Controller" unique_id=1920658429 instance=ExtResource("7_m2ss2")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
 
-[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1920658429, 2129189211) index="0" unique_id=1444481632]
+[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1920658429, 563662569) index="0" unique_id=53999072]
 transform = Transform3D(0.9994421, -0.033398293, 0, 0.033398293, 0.9994421, 0, 0, 0, 1, 0, 0, 0)
-bones/0/position = Vector3(-9.965944e-05, 0.069898054, -0.0015578619)
-bones/0/rotation = Quaternion(-0.0025692615, 0.00015906226, -0.02349888, 0.9997206)
-bones/1/rotation = Quaternion(0.06110645, 0.23592052, 0.96861106, -0.04899135)
-bones/2/rotation = Quaternion(-0.0012403121, 0.8476354, -0.5304728, -0.010551251)
-bones/3/rotation = Quaternion(-0.0059055923, 0.70887303, -0.705228, 0.010843973)
-bones/4/rotation = Quaternion(-2.0597958e-05, 0.9999919, 0.0040259366, 0.00011615541)
-bones/5/rotation = Quaternion(-0.07422588, 0.10532891, 0.99102527, -0.035570525)
-bones/6/rotation = Quaternion(-0.011609836, 0.9818222, -0.17711078, 0.06724735)
-bones/7/rotation = Quaternion(-0.027124267, 0.64933324, -0.75943077, 0.029926637)
-bones/8/rotation = Quaternion(3.3932167e-05, 0.999987, 0.005116463, -1.9756046e-08)
-bones/9/rotation = Quaternion(0.0049463063, -0.012367161, 0.005941145, 0.99989367)
-bones/10/rotation = Quaternion(0.0076895575, -0.001611173, 0.023045694, 0.99970365)
-bones/11/rotation = Quaternion(0.003385709, 0.006027768, 0.0043566423, 0.9999667)
-bones/12/rotation = Quaternion(0.5013571, 0.49865437, 0.5012934, -0.49868822)
-bones/13/rotation = Quaternion(0.1627452, 0.7778211, -0.5866999, -0.15585724)
-bones/14/rotation = Quaternion(0.12379083, -0.68308395, 0.12746072, 0.70839673)
-bones/15/rotation = Quaternion(-0.009423971, 0.48495865, 0.032743607, 0.87387305)
-bones/16/rotation = Quaternion(0.50138307, -0.498608, -0.50138855, -0.49861276)
-bones/17/position = Vector3(6.6898115e-06, 0.006871694, -0.00012483477)
-bones/17/rotation = Quaternion(0.039354883, 0.7609244, -0.6476377, 0.0032741737)
-bones/17/scale = Vector3(1.0000006, 1.0000024, 1.0000014)
-bones/18/rotation = Quaternion(0.11723346, 0.6990165, -0.116066076, 0.6958167)
-bones/19/rotation = Quaternion(-0.024425924, -0.65055597, 0.09679958, 0.7528681)
-bones/20/rotation = Quaternion(0.010830931, -0.0031836643, 0.00152154, 0.9999352)
-bones/21/rotation = Quaternion(0.013540791, 0.0054621883, -0.050066844, 0.99863917)
 
-[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=49130593]
-transform = Transform3D(0.99966615, -0.02034584, -0.015921637, 0.019933196, 0.9994719, -0.0256612, 0.016435333, 0.025335262, 0.9995439, 0.0003862429, 0.08933286, -0.0021691625)
+[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=822507876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7587816e-06, 0.090862736, 0.0014325677)
 
 [node name="Hold" type="BoneAttachment3D" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="2" unique_id=2128386586]
-transform = Transform3D(-0.18670797, -0.025994912, 0.98207283, 0.08500673, -0.99633026, -0.010210719, 0.97873133, 0.08157572, 0.18823203, -0.0155620575, 0.06347111, -0.001733853)
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -0.044894177, 0.09726029, 0.00091760454)
 bone_name = "RightHand"
 bone_idx = 19
 
@@ -1407,7 +1589,7 @@ shadow_enabled = true
 shadow_opacity = 0.4
 omni_attenuation = 1.5
 
-[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=1497595617]
+[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=1281941488]
 libraries/Movement = SubResource("AnimationLibrary_p2ccu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Controller" unique_id=1105625273]
@@ -1509,13 +1691,25 @@ shadow_enabled = true
 shadow_opacity = 0.4
 omni_attenuation = 1.5
 
-[node name="CameraController" type="Node3D" parent="." unique_id=404680407]
+[node name="CameraControllers" type="Node3D" parent="." unique_id=1806642926]
+
+[node name="CameraController" type="Node3D" parent="CameraControllers" unique_id=404680407]
 transform = Transform3D(0.39940763, 0, 0, 0, 1, 0, 0, 0, 1, 4.684491, -0.05494404, 0.77329373)
 
-[node name="Turn" type="Area3D" parent="CameraController" unique_id=67905138]
+[node name="Turn" type="Area3D" parent="CameraControllers/CameraController" unique_id=67905138]
 script = ExtResource("16_t3m1i")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraController/Turn" unique_id=1539282066]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraControllers/CameraController/Turn" unique_id=1539282066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30993652, 0.5745361, -0.4197693)
+shape = SubResource("BoxShape3D_p7k25")
+
+[node name="CameraController2" type="Node3D" parent="CameraControllers" unique_id=1900735035]
+transform = Transform3D(-1.7458662e-08, 0, 1, 0, 1, 0, -0.39940763, 0, -4.371139e-08, -77.553734, -0.05494404, -0.52663684)
+
+[node name="Turn2" type="Area3D" parent="CameraControllers/CameraController2" unique_id=517733283]
+script = ExtResource("25_4wcux")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraControllers/CameraController2/Turn2" unique_id=1402295810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30993652, 0.5745361, -0.4197693)
 shape = SubResource("BoxShape3D_p7k25")
 
@@ -1568,7 +1762,7 @@ light_energy = 0.7
 shadow_enabled = true
 
 [node name="Bush" type="MeshInstance3D" parent="." unique_id=880976617]
-transform = Transform3D(-8.7422775e-10, 0, 0.02, 0, 0.02, 0, -0.02, 0, -8.7422775e-10, -4.3435726, -0.06743717, -0.82205534)
+transform = Transform3D(-1.027427e-09, 0, 0.02, 0, 0.02, 0, -0.02350479, 0, -8.7422775e-10, -4.3435726, -0.06743717, -0.6368189)
 material_override = SubResource("StandardMaterial3D_qsq5b")
 mesh = ExtResource("26_2ndj3")
 surface_material_override/0 = SubResource("ShaderMaterial_4wcux")
@@ -1590,5 +1784,186 @@ script = ExtResource("27_p6ipc")
 transform = Transform3D(400, 0, 6.85759e-10, 0, 400, 0, -6.85759e-10, 0, 400, 0, 132.09229, 4.974365)
 shape = SubResource("BoxShape3D_bfiv3")
 
+[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.8590355, 0, 0)
+script = ExtResource("29_5cyhg")
+speed = 4.5
+player = NodePath("../Controller")
+camera = NodePath("../Controller/Pivot/SpringArm3D/Camera3D")
+fade = NodePath("../Death/Fade")
+
+[node name="Enemy" parent="ShadowEnemy" unique_id=949078474 instance=ExtResource("30_4wcux")]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, -0.10178074, 0.26923335, -0.005092621)
+
+[node name="Skeleton3D" parent="ShadowEnemy/Enemy/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(949078474, 2104228157) index="0" unique_id=191484537]
+bones/0/rotation = Quaternion(0.50938654, 0.49043387, 0.5093866, 0.4904338)
+bones/1/rotation = Quaternion(0.006597817, -0.00017243314, 0.9993843, 0.03446169)
+bones/1/scale = Vector3(1, 0.99999994, 1)
+bones/2/position = Vector3(0.03201126, -1.0011268e-05, -2.4690817e-08)
+bones/2/rotation = Quaternion(0.007050851, 0.00028113695, 0.037969835, 0.99925405)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/position = Vector3(0.029441528, 1.9159299e-07, -6.2092025e-09)
+bones/3/rotation = Quaternion(-0.0022993183, 0.017957432, -0.40106168, 0.91587216)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/position = Vector3(0.0092585385, -2.692858e-09, 4.143695e-09)
+bones/4/rotation = Quaternion(-8.6736174e-19, 1.7347235e-18, 0, 1)
+bones/5/rotation = Quaternion(-0.00017074567, -0.006591017, -0.034499075, 0.99938303)
+bones/5/scale = Vector3(1, 0.99999994, 1)
+bones/6/position = Vector3(-0.03201128, 8.413802e-06, 2.0742513e-08)
+bones/6/rotation = Quaternion(0.007062684, 0.0002678975, 0.038020942, 0.99925196)
+bones/6/scale = Vector3(1, 1, 0.99999994)
+bones/7/position = Vector3(-0.029441543, -1.8803763e-07, 1.1902318e-08)
+bones/7/rotation = Quaternion(-0.002313783, 0.01795852, -0.40107426, 0.9158666)
+bones/7/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/8/position = Vector3(-0.009258543, -2.82455e-10, -2.3632746e-10)
+bones/8/rotation = Quaternion(2.541783e-05, -3.858298e-08, 9.806878e-13, 1)
+bones/9/position = Vector3(0.0063481145, 1.7361698e-13, -3.7947076e-19)
+bones/9/rotation = Quaternion(1.941e-26, 2.9769922e-18, -0.048617978, 0.99881744)
+bones/10/position = Vector3(0.0063232877, -3.8611062e-11, -4.0657581e-19)
+bones/10/rotation = Quaternion(0, 0, 0, 1)
+bones/11/position = Vector3(0.006323288, -4.043392e-11, -3.523657e-19)
+bones/11/rotation = Quaternion(0, 9.223436e-19, -0.015063014, 0.9998866)
+bones/12/position = Vector3(0.009204701, -0.0033492807, 0.004533661)
+bones/13/position = Vector3(0.006800492, -6.938894e-18, 0)
+bones/13/rotation = Quaternion(0.54715365, -0.47926712, -0.43891653, 0.52752095)
+bones/13/scale = Vector3(0.99999994, 1, 1)
+bones/14/position = Vector3(0.023116963, 8.4656995e-07, -9.2196905e-07)
+bones/14/rotation = Quaternion(7.833225e-05, 0.00043571254, 0.058483627, 0.9982883)
+bones/14/scale = Vector3(1, 1, 1)
+bones/15/position = Vector3(0.013236508, -4.3857202e-08, -1.97656e-09)
+bones/15/rotation = Quaternion(9.643591e-06, 0.2478591, -3.7693484e-05, 0.9687961)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/position = Vector3(0.009204701, -0.0033492807, -0.004533661)
+bones/17/position = Vector3(-0.0068004904, 6.938894e-18, 8.6736174e-19)
+bones/17/rotation = Quaternion(0.5471522, -0.47926843, -0.43891683, 0.527521)
+bones/17/scale = Vector3(0.99999994, 1, 0.99999994)
+bones/18/position = Vector3(-0.023116963, -8.4856623e-07, 9.1486294e-07)
+bones/18/rotation = Quaternion(7.8215504e-05, 0.0004378213, 0.058479816, 0.9982885)
+bones/18/scale = Vector3(0.99999994, 1, 1)
+bones/19/position = Vector3(-0.013236495, 4.757341e-08, 4.4981845e-09)
+bones/19/rotation = Quaternion(8.0707805e-06, 0.19857459, -3.9834184e-05, 0.9800858)
+bones/20/position = Vector3(0.021172287, -7.359406e-12, -1.3281477e-18)
+bones/20/rotation = Quaternion(-2.6776172e-20, 4.209653e-21, 0.24297771, 0.9700319)
+bones/21/position = Vector3(0.007615262, 9.1117225e-11, -4.607859e-19)
+
+[node name="QuickRigCharacter_Ctrl_HipsEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="0" unique_id=1671419174]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, -8.659247e-13, 0, 8.659247e-13, 0.99999994, 0, 0.069951154, 7.596373e-05)
+
+[node name="QuickRigCharacter_Ctrl_LeftAnkleEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="1" unique_id=2008180897]
+transform = Transform3D(0.99949265, 0.022621084, -0.02242089, -0.022632478, 0.9997438, -0.00025473008, 0.022409385, 0.00076204125, 0.9997486, 0.0057680057, 0.008549628, -0.00024352044)
+
+[node name="QuickRigCharacter_Ctrl_LeftWristEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="3" unique_id=48194587]
+transform = Transform3D(0.6031952, 0.7936417, -0.07929842, -0.7829318, 0.6081488, 0.13104488, 0.15222794, -0.016960388, 0.98819995, 0.016884206, 0.063553534, -0.0020347529)
+
+[node name="QuickRigCharacter_Ctrl_RightWristEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="4" unique_id=133350097]
+transform = Transform3D(0.5199879, -0.8504848, 0.07929592, 0.8403311, 0.52599704, 0.13103676, -0.15315421, -0.0015027074, 0.98820114, -0.016884176, 0.06355352, -0.0020347675)
+
+[node name="QuickRigCharacter_Ctrl_LeftKneeEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="5" unique_id=161127155]
+transform = Transform3D(0.99982613, -0.013145645, -0.01321888, 0.012534585, 0.9988949, -0.045292582, 0.013799674, 0.045119006, 0.99888635, 0.005380977, 0.03795859, 0.0010850437)
+
+[node name="QuickRigCharacter_Ctrl_RightKneeEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="6" unique_id=646171279]
+transform = Transform3D(0.99982536, 0.013159778, 0.013244507, -0.012547453, 0.9988947, -0.04529905, -0.013825988, 0.045124967, 0.9988857, -0.005380565, 0.0379586, 0.0010852194)
+
+[node name="QuickRigCharacter_Ctrl_LeftElbowEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="7" unique_id=978163912]
+transform = Transform3D(0.14792937, 0.9858127, -0.07930937, -0.978788, 0.15742372, 0.13111754, 0.14174257, 0.058230925, 0.98818916, 0.014926136, 0.076509275, -0.003910885)
+
+[node name="QuickRigCharacter_Ctrl_RightElbowEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="8" unique_id=700794290]
+transform = Transform3D(0.1479303, -0.98581266, 0.07930778, 0.9787884, 0.15742415, 0.13111268, -0.14173755, 0.058230016, 0.98818976, -0.014926085, 0.07650927, -0.0039108335)
+
+[node name="QuickRigCharacter_Ctrl_ChestOriginEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="9" unique_id=1535272430]
+transform = Transform3D(1, -2.220446e-16, 3.330669e-16, 2.220446e-16, 1, -8.6583025e-13, -3.330669e-16, 8.6583025e-13, 1, 9.3132255e-12, 0.07784509, 0.00041048348)
+
+[node name="QuickRigCharacter_Ctrl_ChestEndEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="10" unique_id=1611420155]
+transform = Transform3D(1, 1.6653345e-16, 2.7755576e-16, -1.6653345e-16, 1, -8.659967e-13, -2.7755576e-16, 8.659967e-13, 1, 0, 0.099337906, -0.0044984)
+
+[node name="QuickRigCharacter_Ctrl_LeftFootEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="11" unique_id=1596419014]
+transform = Transform3D(0.99949265, 0.02262108, -0.022420887, -0.022632474, 0.9997438, -0.0002547301, 0.022409381, 0.0007620411, 0.9997486, 0.0054731276, 0.0019720984, 0.00626567)
+
+[node name="QuickRigCharacter_Ctrl_RightFootEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="12" unique_id=1081467852]
+transform = Transform3D(0.99949044, -0.022662425, 0.022462333, 0.022673847, 0.99974287, -0.0002543472, -0.022450795, 0.0007635256, 0.9997473, -0.0054731276, 0.0019720746, 0.0062656677)
+
+[node name="QuickRigCharacter_Ctrl_LeftShoulderEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="13" unique_id=79614415]
+transform = Transform3D(0.15534629, 0.9859498, -0.06140095, -0.98753387, 0.1565914, 0.01598568, 0.025375947, 0.058152217, 0.9979849, 0.011334152, 0.099337906, -0.0044984)
+
+[node name="QuickRigCharacter_Ctrl_RightShoulderEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="14" unique_id=1205383622]
+transform = Transform3D(0.15534443, -0.9859504, 0.06140063, 0.98753434, 0.15658967, 0.015988115, -0.025378197, 0.058151573, 0.99798506, -0.011334152, 0.099337906, -0.0044984)
+
+[node name="QuickRigCharacter_Ctrl_HeadEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="15" unique_id=1457543860]
+transform = Transform3D(1, -2.4773212e-16, -6.7431433e-18, 1.5372622e-16, 0.64141667, -0.7671927, 1.9438345e-16, 0.7671927, 0.64141667, 9.3132255e-12, 0.11856699, 0.0007430503)
+
+[node name="QuickRigCharacter_Ctrl_LeftHipEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="16" unique_id=2044694147]
+transform = Transform3D(0.99991286, -0.013201177, -0.00010596502, 0.013198187, 0.9994392, 0.030774293, -0.00030035133, -0.030773008, 0.9995264, 0.0049585486, 0.069951154, 7.596373e-05)
+
+[node name="QuickRigCharacter_Ctrl_RightHipEffector" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="17" unique_id=1666346431]
+transform = Transform3D(0.99991274, 0.01318688, 0.00011048318, -0.013183992, 0.9994351, 0.030909667, 0.0002971813, -0.030908437, 0.99952203, -0.0049585486, 0.069951154, 7.596373e-05)
+
+[node name="QuickRigCharacter_Ctrl_Hips" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference" parent_id_path=PackedInt32Array(949078474, 1880810261) index="18" unique_id=321843272]
+transform = Transform3D(1, 0, 0, 0, 1, 4.1605285e-13, 0, -4.1605285e-13, 1, 9.3132255e-12, 0.07150153, 0.00016989827)
+
+[node name="QuickRigCharacter_Ctrl_LeftUpLeg" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips" index="0" unique_id=1986056211]
+transform = Transform3D(0.99991286, -0.013201176, -0.00010596503, 0.013198187, 0.9994391, 0.030774293, -0.00030035133, -0.030773006, 0.9995264, 0.0049585486, -0.0015503764, -9.3934534e-05)
+
+[node name="QuickRigCharacter_Ctrl_LeftLeg" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_LeftUpLeg" index="0" unique_id=1020415591]
+transform = Transform3D(0.99990034, 2.5548035e-05, -0.0141155245, -0.0010959838, 0.99711984, -0.07583141, 0.014072934, 0.07583931, 0.9970208, 0, -0.032011267, 0)
+
+[node name="QuickRigCharacter_Ctrl_LeftFoot" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_LeftUpLeg/QuickRigCharacter_Ctrl_LeftLeg" index="0" unique_id=158570372]
+transform = Transform3D(0.99934447, 0.03515903, -0.008623979, -0.03473535, 0.9983761, 0.045147963, 0.010197334, -0.04481881, 0.9989431, -5.551115e-19, -0.029441493, 0)
+
+[node name="QuickRigCharacter_Ctrl_RightUpLeg" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips" index="1" unique_id=233948976]
+transform = Transform3D(0.99991286, 0.013186881, 0.000110483204, -0.013183993, 0.9994352, 0.030909672, 0.00029718134, -0.03090844, 0.9995222, -0.0049585486, -0.0015503764, -9.3934534e-05)
+
+[node name="QuickRigCharacter_Ctrl_RightLeg" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_RightUpLeg" index="0" unique_id=1763438226]
+transform = Transform3D(0.99989974, 2.624117e-06, 0.014137429, 0.0010715508, 0.997109, -0.0759728, -0.014096759, 0.07598035, 0.9970095, -1.7881393e-09, -0.032011267, 3.131479e-07)
+
+[node name="QuickRigCharacter_Ctrl_RightFoot" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_RightUpLeg/QuickRigCharacter_Ctrl_RightLeg" index="0" unique_id=127266407]
+transform = Transform3D(0.99934244, -0.03521326, 0.008639108, 0.034788784, 0.9983738, 0.04515511, -0.010215119, -0.044824865, 0.9989427, 5.9604643e-10, -0.029441493, 0)
+
+[node name="QuickRigCharacter_Ctrl_LeftArm" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_LeftShoulder" parent_id_path=PackedInt32Array(949078474, 1109282119) index="0" unique_id=1460145510]
+transform = Transform3D(0.15534629, 0.98594975, -0.061400972, -0.98753387, 0.15659139, 0.015985673, 0.025375944, 0.058152232, 0.99798495, 0.006800492, -4.440892e-18, 0)
+
+[node name="QuickRigCharacter_Ctrl_LeftForeArm" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_LeftShoulder/QuickRigCharacter_Ctrl_LeftArm" index="0" unique_id=694674340]
+transform = Transform3D(0.99316347, -0.00084105827, -0.11672727, 0.00082360924, 0.99999964, -0.00019771761, 0.11672737, 0.000100228266, 0.993164, 0.023116952, 0, -2.220446e-18)
+
+[node name="QuickRigCharacter_Ctrl_LeftHand" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_LeftShoulder/QuickRigCharacter_Ctrl_LeftArm/QuickRigCharacter_Ctrl_LeftForeArm" index="0" unique_id=874508609]
+transform = Transform3D(0.8771317, -0.4802499, 7.425782e-05, 0.4802499, 0.8771317, -4.2580723e-08, -6.511343e-05, 3.5699657e-05, 1, 0.013236513, 0, 0)
+
+[node name="QuickRigCharacter_Ctrl_RightArm" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_RightShoulder" parent_id_path=PackedInt32Array(949078474, 1738640968) index="0" unique_id=110599908]
+transform = Transform3D(0.15534443, -0.9859504, 0.061400622, 0.98753434, 0.15658967, 0.015988119, -0.025378197, 0.058151558, 0.9979851, -0.0068004904, -4.440892e-18, 0)
+
+[node name="QuickRigCharacter_Ctrl_RightForeArm" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_RightShoulder/QuickRigCharacter_Ctrl_RightArm" index="0" unique_id=237708151]
+transform = Transform3D(0.99316454, 0.0008433728, 0.116719835, -0.000825933, 0.99999964, -0.00019778222, -0.11671996, 0.00010002754, 0.99316484, -0.023116954, 0, 0)
+
+[node name="QuickRigCharacter_Ctrl_RightHand" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_RightShoulder/QuickRigCharacter_Ctrl_RightArm/QuickRigCharacter_Ctrl_RightForeArm" index="0" unique_id=1250744923]
+transform = Transform3D(0.9211361, 0.3892405, -7.767555e-05, -0.38924053, 0.92113596, 3.2245862e-07, 7.167526e-05, 2.993744e-05, 1, -0.013236511, 0, 0)
+
+[node name="QuickRigCharacter_Ctrl_Neck" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2" parent_id_path=PackedInt32Array(949078474, 1249193600) index="2" unique_id=347022250]
+transform = Transform3D(1, 1.9078374e-16, 1.9143409e-16, -9.17779e-17, 0.9059294, -0.42342877, -2.542091e-16, 0.42342877, 0.9059294, 0, 0.021087559, -0.0018922576)
+
+[node name="QuickRigCharacter_Ctrl_Head" parent="ShadowEnemy/Enemy/QuickRigCharacter_Ctrl_Reference/QuickRigCharacter_Ctrl_Hips/QuickRigCharacter_Ctrl_Spine/QuickRigCharacter_Ctrl_Spine1/QuickRigCharacter_Ctrl_Spine2/QuickRigCharacter_Ctrl_Neck" index="0" unique_id=2124665749]
+transform = Transform3D(1, 5.4555707e-22, -2.5088488e-20, -1.11174084e-20, 0.9059296, -0.42342812, 2.2497403e-20, 0.42342812, 0.9059296, 0, 0.007610383, -0.00027296395)
+
+[node name="HitBox" type="Area3D" parent="ShadowEnemy" unique_id=1122454436]
+transform = Transform3D(1.6616874, 0, 0, 0, 2.321911, -0.25922522, 0, 0.37021762, 1.6257949, -0.1325303, 1.9494432, -0.16189194)
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShadowEnemy/HitBox" unique_id=34796001]
+shape = SubResource("CapsuleShape3D_k5kcx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ShadowEnemy" unique_id=1047814138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09832001, 0, 0)
+mesh = SubResource("CylinderMesh_glja8")
+
+[node name="ChaseTrigger" type="Area3D" parent="ShadowEnemy" unique_id=1665724973]
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0.99472564, 0.47769046, 16.207884)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShadowEnemy/ChaseTrigger" unique_id=577990675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4738767, 0, 1.005127)
+shape = SubResource("BoxShape3D_3ttml")
+
+[node name="Camera3D" type="Camera3D" parent="ShadowEnemy" unique_id=474932943]
+transform = Transform3D(1, -1.155771e-08, -1.5556658e-09, 1.155771e-08, 0.9644105, 0.2644096, -1.5556658e-09, -0.2644096, 0.9644105, 2.1753617e-07, 4.347291, 4.9766483)
+fov = 101.75197
+
 [editable path="Bridge"]
 [editable path="Controller/Player"]
+[editable path="ShadowEnemy/Enemy"]
