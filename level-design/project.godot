@@ -35,6 +35,7 @@ import/blender/enabled=false
 [global_group]
 
 mirrors=""
+puzzle_target=""
 
 [input]
 

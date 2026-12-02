@@ -1,4 +1,3 @@
-
 using Godot;
 using System.Collections.Generic;
 
@@ -56,7 +55,7 @@ public partial class DynamicBeam : Node3D
 			TraceBeam(activeBeams);
 		}
 
-		// Turn off mirrors that are no longer receiving light.
+		// Turn off mirrors no longer receiving light.
 		foreach (Node node in
 			GetTree().GetNodesInGroup("mirror_beams"))
 		{
@@ -106,7 +105,6 @@ public partial class DynamicBeam : Node3D
 			distance / 2.0f * direction
 		);
 
-		// Stop if nothing was hit.
 		if (!rayCast.IsColliding())
 		{
 			return;
@@ -124,6 +122,25 @@ public partial class DynamicBeam : Node3D
 			GD.Print("Beam hit: ", collider.GetPath());
 		}
 
+		// NEW: Check if the beam reached the door.
+		if (collider.IsInGroup("puzzle_target"))
+		{
+			Node current = collider;
+
+			while (current != null)
+			{
+				if (current is PuzzleDoor door)
+				{
+					door.OpenDoor();
+					break;
+				}
+
+				current = current.GetParent();
+			}
+
+			return;
+		}
+
 		// Only mirrors can redirect light.
 		if (!collider.IsInGroup("mirrors"))
 		{
@@ -132,7 +149,6 @@ public partial class DynamicBeam : Node3D
 
 		Node mirror = collider.GetParent();
 
-		// Find the next mirror's beam.
 		DynamicBeam nextBeam =
 			mirror.GetNodeOrNull<DynamicBeam>("BeamOrigin");
 
