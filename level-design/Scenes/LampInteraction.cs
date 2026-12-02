@@ -8,16 +8,37 @@ public partial class LampInteraction : Area3D
 	[Export] public bool startsOn = false;
 	[Export] public MeshInstance3D lightBeam;
 
+	// Flickering hint light.
+	[Export] public OmniLight3D hintLight;
+
+	[Export] public float minimumEnergy = 0.0f;
+	[Export] public float maximumEnergy = 2.5f;
+
+	[Export] public float minimumInterval = 0.08f;
+	[Export] public float maximumInterval = 0.35f;
+
+	[Export] public float darknessChance = 0.20f;
+	[Export] public float minimumDarkness = 0.3f;
+	[Export] public float maximumDarkness = 0.8f;
+
 	private Label3D label;
 	private Tween tween;
+	private Tween flickerTween;
+
+	private RandomNumberGenerator random =
+		new RandomNumberGenerator();
 
 	private bool playerIsClose = false;
 	private bool lightIsOn;
+
+	private float flickerTimer = 0.0f;
 
 	public override void _Ready()
 	{
 		label = GetNode<Label3D>("Label3D");
 		label.Transparency = 1.0f;
+
+		random.Randomize();
 
 		lightIsOn = startsOn;
 
@@ -25,6 +46,63 @@ public partial class LampInteraction : Area3D
 
 		BodyEntered += Enter;
 		BodyExited += Exit;
+	}
+
+	public override void _Process(double delta)
+	{
+		// Only flicker when the lamp is off.
+		if (lightIsOn || hintLight == null)
+		{
+			return;
+		}
+
+		flickerTimer -= (float)delta;
+
+		if (flickerTimer <= 0.0f)
+		{
+			Flicker();
+		}
+	}
+
+	private void Flicker()
+	{
+		flickerTween?.Kill();
+
+		float targetEnergy;
+
+		// Occasionally go completely dark.
+		if (random.Randf() < darknessChance)
+		{
+			targetEnergy = 0.0f;
+
+			flickerTimer = random.RandfRange(
+				minimumDarkness,
+				maximumDarkness
+			);
+		}
+		else
+		{
+			// Random brightness.
+			targetEnergy = random.RandfRange(
+				minimumEnergy,
+				maximumEnergy
+			);
+
+			// Random time until the next flicker.
+			flickerTimer = random.RandfRange(
+				minimumInterval,
+				maximumInterval
+			);
+		}
+
+		flickerTween = CreateTween();
+
+		flickerTween.TweenProperty(
+			hintLight,
+			"light_energy",
+			targetEnergy,
+			flickerTimer * 0.35f
+		);
 	}
 
 	private void Enter(Node3D body)
@@ -77,20 +155,55 @@ public partial class LampInteraction : Area3D
 	}
 
 	private void UpdateLights()
-{
-	if (light1 != null)
 	{
-		light1.Visible = lightIsOn;
+		if (light1 != null)
+		{
+			light1.Visible = lightIsOn;
+		}
+
+		if (light2 != null)
+		{
+			light2.Visible = lightIsOn;
+		}
+
+		if (lightBeam != null)
+		{
+			lightBeam.Visible = lightIsOn;
+		}
+
+		if (lightIsOn)
+		{
+			StopFlickering();
+		}
+		else
+		{
+			StartFlickering();
+		}
 	}
 
-	if (light2 != null)
+	private void StartFlickering()
 	{
-		light2.Visible = lightIsOn;
+		if (hintLight == null)
+		{
+			return;
+		}
+
+		flickerTween?.Kill();
+
+		hintLight.Show();
+		hintLight.LightEnergy = 0.0f;
+
+		flickerTimer = 0.0f;
 	}
 
-	if (lightBeam != null)
+	private void StopFlickering()
 	{
-		lightBeam.Visible = lightIsOn;
+		flickerTween?.Kill();
+
+		if (hintLight != null)
+		{
+			hintLight.LightEnergy = 0.0f;
+			hintLight.Hide();
+		}
 	}
-}
 }
