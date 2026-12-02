@@ -2350,7 +2350,7 @@ mesh = ExtResource("26_ykect")
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, 0, 11.344849, 0)
 shape = SubResource("CapsuleShape3D_sl4hm")
 
-[node name="Door" type="Node3D" parent="." unique_id=744766917 node_paths=PackedStringArray("actualDoor", "shadowBlockage", "shadowCollision", "interactionArea", "label", "levelTransition")]
+[node name="Door" type="Node3D" parent="." unique_id=744766917 node_paths=PackedStringArray("actualDoor", "shadowBlockage", "shadowCollision", "interactionArea", "label", "levelTransition", "transitionFade")]
 transform = Transform3D(-6.7053916e-06, -99.99999, -1.1920929e-05, 0, -1.7477465e-05, 146.61159, -153.40149, 4.3711384e-06, 5.2108036e-13, -28.045563, 0.22449064, -0.08219027)
 script = ExtResource("31_oll48")
 actualDoor = NodePath("DoorPivot")
@@ -2361,6 +2361,7 @@ label = NodePath("InteractionArea/Label3D")
 openingAngle = -90.0
 levelTransition = NodePath("LevelTransition")
 nextLevel = ExtResource("32_jp52p")
+transitionFade = NodePath("../ChapterTransition/Fade")
 
 [node name="Doorframe" type="StaticBody3D" parent="Door" unique_id=242088578]
 transform = Transform3D(0.99999994, 0, 0, -1.4210855e-14, 0.9999999, 2.2777146e-22, -8.4703295e-22, 2.2777143e-22, 0.99999994, 0, 0, 0)
@@ -2435,5 +2436,16 @@ outline_size = 64
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/LevelTransition" unique_id=132707033]
 transform = Transform3D(0.049999993, 0, 4.9763186e-21, -1.0214052e-13, 0.049998764, -1.3322676e-15, -2.646978e-21, -1.0791368e-13, 0.049999986, 0.000899641, 0.012524426, 0.0029571524)
 shape = SubResource("BoxShape3D_xdjoq")
+
+[node name="ChapterTransition" type="CanvasLayer" parent="." unique_id=421782]
+layer = 100
+
+[node name="Fade" type="ColorRect" parent="ChapterTransition" unique_id=76952564]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [editable path="Controller/Player"]

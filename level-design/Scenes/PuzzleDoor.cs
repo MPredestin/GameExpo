@@ -16,6 +16,10 @@ public partial class PuzzleDoor : Node3D
 	[Export] public float messageDuration = 3.0f;
 	[Export] public Area3D levelTransition;
 	[Export] public PackedScene nextLevel;
+	[Export] public ColorRect transitionFade;
+	[Export] public float transitionDuration = 1.5f;
+	
+	
 
 	private bool transitioning = false;
 
@@ -35,6 +39,7 @@ public partial class PuzzleDoor : Node3D
 		interactionArea.BodyExited += Exit;
 
 		levelTransition.BodyEntered += EnterNextLevel;
+		transitionFade.Modulate = new Color(1, 1, 1, 0);
 	}
 
 	private void Enter(Node3D body)
@@ -48,26 +53,42 @@ public partial class PuzzleDoor : Node3D
 		}
 	}
 	
-	private void EnterNextLevel(Node3D body)
-	{
-		if (body is Controller && opened && !transitioning)
+	private async void EnterNextLevel(Node3D body)
 		{
-			if (nextLevel == null)
+			if (body is Controller && opened && !transitioning)
 			{
-				GD.PrintErr("Next level has not been assigned!");
-				return;
+				if (nextLevel == null || transitionFade == null)
+				{
+					GD.PrintErr("Missing transition references!");
+					return;
+				}
+
+				transitioning = true;
+
+				GD.Print("Entering Level 3!");
+
+				// Fade the screen to black.
+				Tween tween = CreateTween();
+
+				tween.TweenProperty(
+					transitionFade,
+					"modulate:a",
+					1.0f,
+					transitionDuration
+				);
+
+				await ToSignal(
+					tween,
+					Tween.SignalName.Finished
+				);
+
+				// Load the next level.
+				GetTree().CallDeferred(
+					SceneTree.MethodName.ChangeSceneToPacked,
+					nextLevel
+				);
 			}
-
-			transitioning = true;
-
-			GD.Print("Entering Level 3!");
-
-			GetTree().CallDeferred(
-				SceneTree.MethodName.ChangeSceneToPacked,
-				nextLevel
-			);
 		}
-	}
 
 	private void Exit(Node3D body)
 	{

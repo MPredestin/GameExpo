@@ -8,6 +8,8 @@
 [ext_resource type="Animation" uid="uid://bk41agejdcp7q" path="res://Player/Animations/PickUp.res" id="6_12yoi"]
 [ext_resource type="Animation" uid="uid://c4v4re8u2l4ta" path="res://Player/Animations/Walk.res" id="7_j61ux"]
 [ext_resource type="Animation" uid="uid://dbluuy6eoflal" path="res://Player/Animations/Walk_Arm_Out.res" id="8_gbnlv"]
+[ext_resource type="Script" uid="uid://tqegr8txc468" path="res://Scenes/ChapterIntro.cs" id="9_12yoi"]
+[ext_resource type="FontFile" uid="uid://didq3yfd64yu7" path="res://Text/Amatic-Bold.ttf" id="10_j61ux"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qlbh3"]
 _data = {
@@ -44,7 +46,7 @@ held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
 [node name="Player" parent="Controller" unique_id=1463217863 instance=ExtResource("3_vfojf")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
 
-[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1463217863, 34844876) index="0" unique_id=844265688]
+[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1463217863, 2129189211) index="0" unique_id=1444481632]
 transform = Transform3D(0.9994421, -0.033398293, 0, 0.033398293, 0.9994421, 0, 0, 0, 1, 0, 0, 0)
 bones/0/position = Vector3(-9.965944e-05, 0.069898054, -0.0015578619)
 bones/0/rotation = Quaternion(-0.0025692615, 0.00015906226, -0.02349888, 0.9997206)
@@ -72,7 +74,7 @@ bones/19/rotation = Quaternion(-0.024425924, -0.65055597, 0.09679958, 0.7528681)
 bones/20/rotation = Quaternion(0.010830931, -0.0031836643, 0.00152154, 0.9999352)
 bones/21/rotation = Quaternion(0.013540791, 0.0054621883, -0.050066844, 0.99863917)
 
-[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=1698501810]
+[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=49130593]
 transform = Transform3D(0.99966615, -0.02034584, -0.015921637, 0.019933196, 0.9994719, -0.0256612, 0.016435333, 0.025335262, 0.9995439, 0.0003862429, 0.08933286, -0.0021691625)
 
 [node name="Hold" type="BoneAttachment3D" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="2" unique_id=1153200710]
@@ -93,7 +95,7 @@ shadow_enabled = true
 shadow_opacity = 0.4
 omni_attenuation = 1.5
 
-[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=257962411]
+[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=1497595617]
 libraries/Movement = SubResource("AnimationLibrary_qlbh3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Controller" unique_id=1723292384]
@@ -151,5 +153,34 @@ shape = SubResource("BoxShape3D_rdigy")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=2046711713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.132294, 1.5660095, 0.024902344)
 shape = SubResource("BoxShape3D_rdigy")
+
+[node name="ChapterIntro" type="CanvasLayer" parent="." unique_id=897403711 node_paths=PackedStringArray("fade", "chapterTitle")]
+layer = 100
+script = ExtResource("9_12yoi")
+fade = NodePath("Fade")
+chapterTitle = NodePath("Fade/ChapterTitle")
+
+[node name="Fade" type="ColorRect" parent="ChapterIntro" unique_id=357214919]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ChapterTitle" type="Label" parent="ChapterIntro/Fade" unique_id=615448312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99999994, 0.42446062, 0.18751979, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_j61ux")
+theme_override_font_sizes/font_size = 64
+text = "Chapter 3: House"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [editable path="Controller/Player"]
