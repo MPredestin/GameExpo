@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://w1grkfhwjrt2"]
+
+[ext_resource type="PackedScene" uid="uid://cw6fk5tafshyl" path="res://AssetsGameExpo/AssetsGameExpo/Bedroom/bedside table/drugsContainer.glb" id="1_lcu86"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3yesd"]
+size = Vector3(6.308563, 10.729645, 9.596191)
+
+[node name="drugsContainer" unique_id=347044129 instance=ExtResource("1_lcu86")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Scenes/Scene/Children_002/_9B712C388FA54C119C0CB025EB4C3813/Children_001/item/Generated_001/Conversion/References/pill_bottle/geom/realistic/realistic_lod0/pill_bottle_base_realistic_02_lod0" parent_id_path=PackedInt32Array(1651893268) index="0" unique_id=1084099097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.206955, 1.4308012, -4.2980957)
+shape = SubResource("BoxShape3D_3yesd")
