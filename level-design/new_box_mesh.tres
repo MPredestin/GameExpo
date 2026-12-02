@@ -191,4 +191,4 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [resource]
 material = SubResource("ShaderMaterial_jpsia")
-size = Vector3(60.47995, 1, 57.23706)
+size = Vector3(60.47995, 1, 54.017822)
