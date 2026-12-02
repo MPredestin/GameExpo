@@ -1,3 +1,4 @@
+
 using Godot;
 
 public partial class PuzzleDoor : Node3D
@@ -6,44 +7,216 @@ public partial class PuzzleDoor : Node3D
 	[Export] public MeshInstance3D shadowBlockage;
 	[Export] public CollisionShape3D shadowCollision;
 
+	[Export] public Area3D interactionArea;
+	[Export] public Label3D label;
+
 	[Export] public float openingAngle = 90.0f;
 	[Export] public float openingDuration = 2.0f;
+	[Export] public float fadeDuration = 0.5f;
+	[Export] public float messageDuration = 3.0f;
+	[Export] public Area3D levelTransition;
+	[Export] public PackedScene nextLevel;
 
+	private bool transitioning = false;
+
+	private bool unlocked = false;
 	private bool opened = false;
+	private bool playerIsClose = false;
 
-	public void OpenDoor()
+	private Tween labelTween;
+	private Tween messageTween;
+
+	public override void _Ready()
 	{
-		if (opened)
+		label.Transparency = 1.0f;
+		label.Text = "E to inspect";
+
+		interactionArea.BodyEntered += Enter;
+		interactionArea.BodyExited += Exit;
+
+		levelTransition.BodyEntered += EnterNextLevel;
+	}
+
+	private void Enter(Node3D body)
+	{
+		if (body is Controller && !opened)
+		{
+			playerIsClose = true;
+
+			UpdateLabel();
+			FadeLabel(0.0f);
+		}
+	}
+	
+	private void EnterNextLevel(Node3D body)
+	{
+		if (body is Controller && opened && !transitioning)
+		{
+			if (nextLevel == null)
+			{
+				GD.PrintErr("Next level has not been assigned!");
+				return;
+			}
+
+			transitioning = true;
+
+			GD.Print("Entering Level 3!");
+
+			GetTree().CallDeferred(
+				SceneTree.MethodName.ChangeSceneToPacked,
+				nextLevel
+			);
+		}
+	}
+
+	private void Exit(Node3D body)
+	{
+		if (body is Controller)
+		{
+			playerIsClose = false;
+
+			messageTween?.Kill();
+
+			FadeLabel(1.0f);
+		}
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (!playerIsClose || opened)
 		{
 			return;
 		}
 
-		opened = true;
+		if (@event.IsActionPressed("interact"))
+		{
+			GetViewport().SetInputAsHandled();
+
+			if (unlocked)
+			{
+				OpenDoor();
+			}
+			else
+			{
+				ShowLockedMessage();
+			}
+		}
+	}
+
+	private void FadeLabel(float transparency)
+	{
+		labelTween?.Kill();
+		labelTween = CreateTween();
+
+		labelTween.TweenProperty(
+			label,
+			"transparency",
+			transparency,
+			fadeDuration
+		);
+	}
+
+	private void UpdateLabel()
+	{
+		label.Text = unlocked
+			? "E to open"
+			: "E to inspect";
+	}
+
+	private void ShowLockedMessage()
+{
+	messageTween?.Kill();
+
+	label.Text =
+		"It is locked, not by lock,\nbut by something more...";
+
+	FadeLabel(0.0f);
+
+	messageTween = CreateTween();
+
+	messageTween.TweenInterval(messageDuration);
+
+	messageTween.TweenCallback(Callable.From(() =>
+	{
+		if (playerIsClose && !opened)
+		{
+			UpdateLabel();
+		}
+	}));
+}
+
+	public void UnlockDoor()
+	{
+		if (unlocked)
+		{
+			return;
+		}
+
+		unlocked = true;
 
 		GD.Print("Mirror puzzle completed!");
 
 		// Remove the shadow blockage.
 		shadowBlockage.Hide();
 
-		// Remove its physical collision.
+		// Disable the shadow collision.
 		shadowCollision.SetDeferred(
 			"disabled", true
 		);
 
-		// Calculate the door's open position.
-		float targetRotation =
-			actualDoor.RotationDegrees.Y + openingAngle;
+		messageTween?.Kill();
 
-		Tween tween = CreateTween();
+		// Update the interaction message.
+		UpdateLabel();
 
-		tween.SetTrans(Tween.TransitionType.Sine);
-		tween.SetEase(Tween.EaseType.InOut);
-
-		tween.TweenProperty(
-			actualDoor,
-			"rotation_degrees:y",
-			targetRotation,
-			openingDuration
-		);
+		if (playerIsClose)
+		{
+			FadeLabel(0.0f);
+		}
 	}
+
+	private void OpenDoor()
+{
+	if (!unlocked || opened)
+	{
+		return;
+	}
+
+	opened = true;
+
+	messageTween?.Kill();
+
+	// Hide the interaction message.
+	FadeLabel(1.0f);
+
+	GD.Print("Door opened!");
+
+	// Store the original global orientation.
+	Basis initialBasis = actualDoor.GlobalTransform.Basis;
+
+	float angle = Mathf.DegToRad(openingAngle);
+
+	Tween tween = CreateTween();
+
+	tween.SetTrans(Tween.TransitionType.Sine);
+	tween.SetEase(Tween.EaseType.InOut);
+
+	// Rotate around the world's vertical Y axis.
+	tween.TweenMethod(
+		Callable.From<float>(progress =>
+		{
+			Transform3D transform = actualDoor.GlobalTransform;
+
+			transform.Basis = initialBasis.Rotated(
+				Vector3.Up,
+				angle * progress
+			);
+
+			actualDoor.GlobalTransform = transform;
+		}),
+		0.0f,
+		1.0f,
+		openingDuration
+	);
+}
 }

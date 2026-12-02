@@ -123,6 +123,7 @@ public partial class DynamicBeam : Node3D
 		}
 
 		// NEW: Check if the beam reached the door.
+		// Check if the beam reached the door.
 		if (collider.IsInGroup("puzzle_target"))
 		{
 			Node current = collider;
@@ -131,7 +132,7 @@ public partial class DynamicBeam : Node3D
 			{
 				if (current is PuzzleDoor door)
 				{
-					door.OpenDoor();
+					door.UnlockDoor();
 					break;
 				}
 
