@@ -1778,7 +1778,7 @@ transform = Transform3D(4.9999995, 0, 9.947598e-14, 0, 4.9999995, 0, -9.947598e-
 mesh = SubResource("BoxMesh_d2fda")
 
 [node name="BrunBush" type="Area3D" parent="Bush" unique_id=864126375]
-transform = Transform3D(1.0000001, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, -1.9073486e-06, 0, 40.416016)
+transform = Transform3D(1.0000001, 0, 3.5527137e-15, 0, 1, 0, 0, 0, 1, -1.9073486e-06, 0, 51.991592)
 script = ExtResource("27_p6ipc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bush/BrunBush" unique_id=296783699]
@@ -1786,7 +1786,7 @@ transform = Transform3D(400, 0, 6.85759e-10, 0, 400, 0, -6.85759e-10, 0, 400, 0,
 shape = SubResource("BoxShape3D_bfiv3")
 
 [node name="Label3D" type="Label3D" parent="Bush/BrunBush" unique_id=1591637854]
-transform = Transform3D(10, 1.1102227e-12, 1.1175869e-06, -1.1102228e-12, 10, 9.714464e-13, -1.1175869e-06, -9.714466e-13, 10, -26.324871, 79.036255, 54.140686)
+transform = Transform3D(15, 1.665334e-12, 1.67638e-06, -1.6653343e-12, 15, 1.4571697e-12, -1.6763802e-06, -1.4571701e-12, 15, 0.0013160706, 79.036255, 29.019348)
 billboard = 1
 no_depth_test = true
 modulate = Color(0.8, 0.52156866, 0.34117648, 1)
@@ -1974,6 +1974,26 @@ shape = SubResource("BoxShape3D_3ttml")
 [node name="Camera3D" type="Camera3D" parent="ShadowEnemy" unique_id=474932943]
 transform = Transform3D(1, -1.155771e-08, -1.5556658e-09, 1.155771e-08, 0.9644105, 0.2644096, -1.5556658e-09, -0.2644096, 0.9644105, 2.1753617e-07, 4.347291, 4.9766483)
 fov = 101.75197
+
+[node name="ChaseUI" type="CanvasLayer" parent="ShadowEnemy" unique_id=1664208825]
+layer = 5
+
+[node name="RunMessage" type="Label" parent="ShadowEnemy/ChaseUI" unique_id=1596969733]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -309.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98670286, 0.0008460905, 0.21424136, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("25_2ndj3")
+theme_override_font_sizes/font_size = 64
+text = "Run."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [editable path="Bridge"]
 [editable path="Controller/Player"]
