@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://70f2rm6jo8ws"]
+
+[ext_resource type="PackedScene" uid="uid://cn6r0e5i7wvq1" path="res://AssetsGameExpo/AssetsGameExpo/Living Room/TV area/PlantNextToTV.glb" id="1_2lsww"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3yesd"]
+radius = 0.7861328
+height = 1.5722656
+
+[node name="PlantNextToTV" unique_id=2031611249 instance=ExtResource("1_2lsww")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Houseplant_6" parent_id_path=PackedInt32Array(611793166) index="0" unique_id=1208113045]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Houseplant_6/StaticBody3D" index="0" unique_id=1046452523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5936681, 0)
+shape = SubResource("CapsuleShape3D_3yesd")
+
+[node name="Area3D" type="Area3D" parent="Houseplant_6/StaticBody3D" index="1" unique_id=2129074827]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Houseplant_6/StaticBody3D/Area3D" index="0" unique_id=610922962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5936681, 0)
+shape = SubResource("CapsuleShape3D_3yesd")
+
+[node name="Label3D" type="Label3D" parent="Houseplant_6/StaticBody3D/Area3D" index="1" unique_id=1433632021]
+text = "Please Please Please work im on my last leg"

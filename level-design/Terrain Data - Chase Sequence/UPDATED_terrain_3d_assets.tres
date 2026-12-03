@@ -103,6 +103,7 @@ lod0_range = 128.0
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_k545l"]
 name = "quaternius_cc0-plant-1249"
 id = 7
+enabled = false
 scene_file = ExtResource("6_xgatt")
 density = 3.0413663
 last_lod = 0
