@@ -7,6 +7,17 @@ public partial class ShadowEnemy : Node3D
 	[Export] public Controller player;
 	[Export] public Camera3D camera;
 	[Export] public ColorRect fade;
+	
+	// CHASE AUDIO SETTINGS
+	[Export] public AudioStreamPlayer forestAmbience;
+	[Export] public AudioStreamPlayer chaseMusic;
+
+	[Export] public float musicFadeDuration = 2.0f;
+	[Export] public float chaseVolume = -8.0f;
+	
+	[Export] public AudioStreamPlayer screechAudio;
+
+	private Tween musicTween;
 
 	// Chase message settings.
 	[Export] public float runMessageDuration = 2.0f;
@@ -65,6 +76,8 @@ public partial class ShadowEnemy : Node3D
 			player.SetPhysicsProcess(false);
 
 			camera3D.MakeCurrent();
+			
+			StartChaseMusic();
 
 			Vector3 size = shadow.Scale;
 
@@ -131,40 +144,48 @@ public partial class ShadowEnemy : Node3D
 		}
 	}
 
-	private void ShowRunMessage()
+	
+private void ShowRunMessage()
+{
+	runTween?.Kill();
+
+	runMessage.Modulate = new Color(1, 1, 1, 0);
+
+	runMessage.Show();
+
+	// Play the enemy screech.
+	if (screechAudio != null)
 	{
-		runTween?.Kill();
-
-		runMessage.Modulate = new Color(1, 1, 1, 0);
-
-		runMessage.Show();
-
-		runTween = CreateTween();
-
-		// Quickly fade in.
-		runTween.TweenProperty(
-			runMessage,
-			"modulate:a",
-			1.0f,
-			runFadeIn
-		);
-
-		// Keep the message visible.
-		runTween.TweenInterval(runMessageDuration);
-
-		// Slowly fade out.
-		runTween.TweenProperty(
-			runMessage,
-			"modulate:a",
-			0.0f,
-			runFadeOut
-		);
-
-		// Hide the message completely.
-		runTween.TweenCallback(
-			Callable.From(() => runMessage.Hide())
-		);
+		screechAudio.Play();
 	}
+
+	runTween = CreateTween();
+
+	// Quickly fade in.
+	runTween.TweenProperty(
+		runMessage,
+		"modulate:a",
+		1.0f,
+		runFadeIn
+	);
+
+	// Keep the message visible.
+	runTween.TweenInterval(runMessageDuration);
+
+	// Slowly fade out.
+	runTween.TweenProperty(
+		runMessage,
+		"modulate:a",
+		0.0f,
+		runFadeOut
+	);
+
+	// Hide the message completely.
+	runTween.TweenCallback(
+		Callable.From(() => runMessage.Hide())
+	);
+}
+
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -218,4 +239,55 @@ public partial class ShadowEnemy : Node3D
 			GetTree().ReloadCurrentScene();
 		}
 	}
+	
+	private void StartChaseMusic()
+{
+	musicTween?.Kill();
+
+	// Start the chase music at an inaudible volume.
+	if (chaseMusic != null)
+	{
+		chaseMusic.VolumeDb = -80.0f;
+		chaseMusic.Play();
+	}
+
+	// Fade both audio tracks simultaneously.
+	musicTween = CreateTween();
+
+	musicTween.SetParallel(true);
+
+	musicTween.SetTrans(Tween.TransitionType.Sine);
+	musicTween.SetEase(Tween.EaseType.InOut);
+
+	// Fade out the forest ambience.
+	if (forestAmbience != null)
+	{
+		musicTween.TweenProperty(
+			forestAmbience,
+			"volume_db",
+			-80.0f,
+			musicFadeDuration
+		);
+	}
+
+	// Fade in the chase music.
+	if (chaseMusic != null)
+	{
+		musicTween.TweenProperty(
+			chaseMusic,
+			"volume_db",
+			chaseVolume,
+			musicFadeDuration
+		);
+	}
+
+	// Stop the forest ambience after the transition.
+	musicTween.Chain().TweenCallback(
+		Callable.From(() =>
+		{
+			forestAmbience?.Stop();
+		})
+	);
+}
+	
 }

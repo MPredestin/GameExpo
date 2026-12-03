@@ -22,7 +22,8 @@
 [ext_resource type="Script" uid="uid://gxn28royn47a" path="res://Scenes/Turn.cs" id="16_t3m1i"]
 [ext_resource type="PackedScene" uid="uid://cj3s40yt8amuu" path="res://Pickup/CandleThatPlayerHolds.glb" id="17_jma5l"]
 [ext_resource type="Script" uid="uid://dgbfv3fev6w" path="res://Pickup/CollectibleItem.cs" id="18_itwnv"]
-[ext_resource type="AudioStream" uid="uid://c5fhfmel6ov0w" path="res://sounds/freesound_community-walking-96582.mp3" id="18_sxcpx"]
+[ext_resource type="AudioStream" uid="uid://7t88k3ukvt25" path="res://sounds/mollyroselee-walking-on-gravel-468536.mp3" id="18_sxcpx"]
+[ext_resource type="AudioStream" uid="uid://b61monjfjrg23" path="res://sounds/freesound_community-item-equip-6904.mp3" id="19_f3l6p"]
 [ext_resource type="PackedScene" uid="uid://cn70a8xsosb0x" path="res://Shadows/bridge.fbx" id="22_bsa6u"]
 [ext_resource type="Texture2D" uid="uid://c7r61nj7hiyn8" path="res://Shadows/standardSurface1_Base_color.png" id="23_qo8df"]
 [ext_resource type="FontFile" uid="uid://defs1ep1glu4c" path="res://Text/AmaticSC-Regular.ttf" id="25_2ndj3"]
@@ -33,6 +34,8 @@
 [ext_resource type="Script" uid="uid://dr4e71nw3io3y" path="res://Scenes/Burn.cs" id="27_p6ipc"]
 [ext_resource type="Script" uid="uid://bl0q5lp1jlgue" path="res://Scenes/ShadowEnemy.cs" id="29_5cyhg"]
 [ext_resource type="PackedScene" uid="uid://brde0212htsh8" path="res://Enemy/Enemy.fbx" id="30_4wcux"]
+[ext_resource type="AudioStream" uid="uid://c6ph7fxbdxvqh" path="res://sounds/dragon-studio-creepy-industrial-sounds-ambience-482892.mp3" id="35_5c072"]
+[ext_resource type="AudioStream" uid="uid://d0pjb3rtdwrtc" path="res://sounds/dragon-studio-epic-dragon-roar-364481.mp3" id="36_28uit"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
@@ -1577,46 +1580,48 @@ displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="Controller" type="CharacterBody3D" parent="." unique_id=1929845130 node_paths=PackedStringArray("held")]
+[node name="Controller" type="CharacterBody3D" parent="." unique_id=1929845130 node_paths=PackedStringArray("held", "footstepAudio", "pickupAudio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0723579, 0, 64.94025)
 script = ExtResource("7_xkfbs")
 jump = 5.0
 held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
+footstepAudio = NodePath("FootstepAudio")
+pickupAudio = NodePath("PickupAudio")
 
 [node name="Player" parent="Controller" unique_id=1920658429 instance=ExtResource("7_m2ss2")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
 
 [node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1920658429, 563662569) index="0" unique_id=53999072]
 transform = Transform3D(0.9994421, -0.033398293, 0, 0.033398293, 0.9994421, 0, 0, 0, 1, 0, 0, 0)
-bones/0/position = Vector3(0.0009524123, 0.06576743, -0.0003410566)
-bones/0/rotation = Quaternion(0.028436642, 0.06576329, -0.0124661345, 0.99735206)
-bones/1/rotation = Quaternion(0.05809804, 0.17921613, 0.980594, -0.05423872)
-bones/2/rotation = Quaternion(-0.00043230204, 0.8322448, -0.5535907, -0.030095961)
-bones/3/rotation = Quaternion(0.040587153, 0.74408674, -0.66563, -0.040303443)
-bones/4/rotation = Quaternion(-0.0022231252, 0.9937816, 0.109074675, 0.022266889)
-bones/5/rotation = Quaternion(-0.06977857, 0.16955452, 0.9823412, -0.03725857)
-bones/6/rotation = Quaternion(-0.006884367, 0.9747323, -0.21911514, 0.04287489)
-bones/7/rotation = Quaternion(-0.02265102, 0.6630361, -0.74780023, 0.025786672)
-bones/8/rotation = Quaternion(0.00505528, 0.99966824, 0.024585506, -0.0057769227)
-bones/9/rotation = Quaternion(-0.002908492, -0.012480652, 0.0065302546, 0.9998966)
-bones/10/rotation = Quaternion(-0.0057843523, -0.023953168, 0.012319145, 0.99962056)
-bones/11/rotation = Quaternion(0.0019676078, -0.0034058797, 0.008662274, 0.9999548)
-bones/12/rotation = Quaternion(0.47546825, 0.48080143, 0.6456795, -0.35476482)
-bones/13/rotation = Quaternion(0.011378445, 0.9223785, -0.38003767, 0.06826299)
-bones/14/rotation = Quaternion(0.3520339, -0.5397089, 0.2595815, 0.71930796)
-bones/15/rotation = Quaternion(-0.040929962, 0.7580591, 0.17356713, 0.6273322)
-bones/16/rotation = Quaternion(0.55623597, -0.40437633, -0.60415393, -0.40259075)
+bones/0/position = Vector3(-0.000108994675, 0.06991702, -0.00039548147)
+bones/0/rotation = Quaternion(0.008706591, 0.023929512, -0.016060695, 0.9995468)
+bones/1/rotation = Quaternion(0.06110645, 0.23592052, 0.96861106, -0.04899135)
+bones/2/rotation = Quaternion(-0.0012403121, 0.8476354, -0.5304728, -0.010551251)
+bones/3/rotation = Quaternion(-0.0059055923, 0.70887303, -0.705228, 0.010843973)
+bones/4/rotation = Quaternion(0.015668686, 0.99942255, 0.029122472, -0.007815808)
+bones/5/rotation = Quaternion(-0.07422588, 0.10532891, 0.99102527, -0.035570525)
+bones/6/rotation = Quaternion(-0.011609836, 0.9818222, -0.17711078, 0.06724735)
+bones/7/rotation = Quaternion(-0.027124267, 0.64933324, -0.75943077, 0.029926637)
+bones/8/rotation = Quaternion(0.005601493, 0.99905694, 0.042725783, -0.005338697)
+bones/9/rotation = Quaternion(0.0014846382, 0.002769645, 0.0051712403, 0.99998176)
+bones/10/rotation = Quaternion(0.00338569, 0.006027752, 0.004356649, 0.9999666)
+bones/11/rotation = Quaternion(0.003385709, 0.006027768, 0.0043566423, 0.9999667)
+bones/12/rotation = Quaternion(0.48792344, 0.46977597, 0.63785714, -0.36657825)
+bones/13/rotation = Quaternion(-0.028281063, 0.89986646, -0.42924893, 0.07201383)
+bones/14/rotation = Quaternion(0.24756542, -0.55366343, 0.12677339, 0.78491825)
+bones/15/rotation = Quaternion(-0.006572672, 0.80207133, 0.14427574, 0.5795024)
+bones/16/rotation = Quaternion(0.5281913, -0.43536866, -0.61238015, -0.39554852)
 bones/17/rotation = Quaternion(-0.4297322, 0.5475724, -0.47845644, -0.53532624)
-bones/18/rotation = Quaternion(0.16972065, 0.5418879, -0.12748343, 0.8132039)
-bones/19/rotation = Quaternion(-0.02611366, -0.76911086, 0.05546841, 0.63616806)
-bones/20/rotation = Quaternion(-0.005481311, 0.007651857, -0.021530569, 0.999724)
-bones/21/rotation = Quaternion(0.013989359, -0.0017653895, 0.018486677, 0.99972975)
+bones/18/rotation = Quaternion(0.22382835, 0.59830725, -0.06399601, 0.76670325)
+bones/19/rotation = Quaternion(-0.010406511, -0.8277109, -0.06925453, 0.55676764)
+bones/20/rotation = Quaternion(4.334444e-06, -0.0039794366, -0.010542145, 0.9999366)
+bones/21/rotation = Quaternion(0.023500558, -0.02680532, 0.016007323, 0.9992362)
 
 [node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=822507876]
 transform = Transform3D(0.9982973, -0.027630936, 0.051370244, 0.029941792, 0.9985484, -0.044772632, -0.05005858, 0.046234515, 0.9976755, 0.0011217467, 0.085205905, -0.00011380401)
 
 [node name="Hold" type="BoneAttachment3D" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="2" unique_id=2128386586]
-transform = Transform3D(0.18432511, -0.02575451, 0.9825277, 0.97799134, 0.10423604, -0.18074186, -0.09775988, 0.99421895, 0.04440091, -0.011129393, 0.09039776, 0.029909834)
+transform = Transform3D(0.23574534, 0.08084744, 0.96844614, 0.89856964, 0.36141104, -0.24890664, -0.37013054, 0.92889494, 0.012553833, -0.007353884, 0.0963904, 0.029661804)
 bone_name = "RightHand"
 bone_idx = 19
 
@@ -1649,9 +1654,14 @@ spring_length = 4.5
 [node name="Camera3D" type="Camera3D" parent="Controller/Pivot/SpringArm3D" unique_id=340791240]
 current = true
 
-[node name="Footsteps" type="AudioStreamPlayer3D" parent="Controller" unique_id=1965795097]
+[node name="FootstepAudio" type="AudioStreamPlayer3D" parent="Controller" unique_id=469326663]
 stream = ExtResource("18_sxcpx")
-volume_db = 1.2
+volume_db = -8.0
+max_distance = 20.0
+
+[node name="PickupAudio" type="AudioStreamPlayer3D" parent="Controller" unique_id=1209569530]
+stream = ExtResource("19_f3l6p")
+volume_db = -5.0
 
 [node name="Tutorials" type="Node3D" parent="." unique_id=1735133881]
 
@@ -1846,13 +1856,16 @@ font = ExtResource("11_gjv1c")
 font_size = 356
 outline_size = 64
 
-[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade")]
+[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade", "forestAmbience", "chaseMusic", "screechAudio")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.8590355, 0, 0)
 script = ExtResource("29_5cyhg")
 speed = 4.5
 player = NodePath("../Controller")
 camera = NodePath("../Controller/Pivot/SpringArm3D/Camera3D")
 fade = NodePath("../Death/Fade")
+forestAmbience = NodePath("../ForestAmbience")
+chaseMusic = NodePath("AudioStreamPlayer")
+screechAudio = NodePath("ScreechAudio")
 
 [node name="Enemy" parent="ShadowEnemy" unique_id=949078474 instance=ExtResource("30_4wcux")]
 transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, -0.10178074, 0.26923335, -0.005092621)
@@ -2045,6 +2058,14 @@ theme_override_font_sizes/font_size = 64
 text = "Run."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ShadowEnemy" unique_id=270690894]
+stream = ExtResource("35_5c072")
+volume_db = -8.0
+
+[node name="ScreechAudio" type="AudioStreamPlayer" parent="ShadowEnemy" unique_id=140509588]
+stream = ExtResource("36_28uit")
+volume_db = -5.0
 
 [node name="Tree collisions" type="Node3D" parent="." unique_id=1476321624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.669288, 4.5370407, 10.033625)

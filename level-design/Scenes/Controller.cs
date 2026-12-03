@@ -1,136 +1,262 @@
+
 using Godot;
 
-public partial class Controller : CharacterBody3D{
+public partial class Controller : CharacterBody3D
+{
 	[Export] public float speed = 3.0f;
 	[Export] public float sprint = 5.0f;
 	[Export] public float jump = 3.0f;
 	[Export] public float delay = 0.1f;
 	[Export] public Node3D held;
-	[Export] public AudioStreamPlayer3D footsteps;
+
+	// FOOTSTEP SETTINGS
+	[Export] public AudioStreamPlayer3D footstepAudio;
+	[Export] public float walkStepInterval = 0.5f;
+	[Export] public float sprintStepInterval = 0.3f;
+	[Export] public float minStepPitch = 0.9f;
+	[Export] public float maxStepPitch = 1.1f;
 	
-	
+	[Export] public AudioStreamPlayer3D pickupAudio;
+
+	private float footstepTimer = 0.0f;
+
 	private AnimationPlayer animation;
 	private Node3D player;
 	private bool jumping = false;
 	private float time = 0.0f;
 	private Node3D pivot;
+
 	public bool candle = false;
 	private bool pickup = false;
 	public bool IsDying = false;
 
-	public override void _Ready(){
-		animation = GetNode<AnimationPlayer>("Player/AnimationPlayer");
+	public override void _Ready()
+	{
+		animation = GetNode<AnimationPlayer>(
+            "Player/AnimationPlayer"
+		);
+
 		player = GetNode<Node3D>("Player");
 		pivot = GetNode<Node3D>("Pivot");
+
 		held.Hide();
 	}
 
-	public override void _PhysicsProcess(double delta){
-		if(pickup){
-		Velocity = Vector3.Zero;
-		footsteps.Stop();
-		return;
-	}
-		if(!IsOnFloor()){
+	public override void _PhysicsProcess(double delta)
+	{
+		if (pickup || IsDying)
+		{
+			Velocity = Vector3.Zero;
+
+			StopFootsteps();
+
+			return;
+		}
+
+		if (!IsOnFloor())
+		{
 			Velocity += GetGravity() * (float)delta;
 		}
 
-		if(Input.IsActionJustPressed("jump") && IsOnFloor() && !jumping){
+		if (Input.IsActionJustPressed("jump") &&
+			IsOnFloor() && !jumping)
+		{
 			jumping = true;
 			time = delay;
+
 			animation.Play("Movement/Jump", 0.1f);
 		}
-		
-		if(time > 0){
+
+		if (time > 0)
+		{
 			time -= (float)delta;
-			
-			if(time <= 0 && IsOnFloor()){
-				Velocity = new Vector3(Velocity.X, jump, Velocity.Z);
+
+			if (time <= 0 && IsOnFloor())
+			{
+				Velocity = new Vector3(
+					Velocity.X,
+					jump,
+					Velocity.Z
+				);
 			}
 		}
 
 		float hor = Input.GetAxis("left", "right");
 		float ver = Input.GetAxis("up", "down");
+
 		float current = speed;
-		
-		if(Input.IsActionPressed("sprint")){
+
+		bool isSprinting =
+			Input.IsActionPressed("sprint");
+
+		if (isSprinting)
+		{
 			current = sprint;
 		}
-		
-		Vector3 direction = new Vector3(hor, 0, ver);
-		direction = direction.Rotated(Vector3.Up, pivot.Rotation.Y);
-		Velocity = new Vector3(direction.X * current, Velocity.Y, direction.Z * current);
-		
-		if(hor != 0 || ver != 0){
-			player.Rotation = new Vector3(0, Mathf.Atan2(direction.X, direction.Z), 0);
-		}
-		MoveAndSlide();
-		
-		// Stop footsteps when the player stops moving
-Vector2 horizontalVelocity = new Vector2(
-	Velocity.X,
-	Velocity.Z
-);
 
-if (horizontalVelocity.Length() < 0.1f ||
-	!IsOnFloor() ||
-	jumping ||
-	IsDying)
-{
-	footsteps.Stop();
-}
-		
-		if(jumping && IsOnFloor() && !animation.IsPlaying()){
+		Vector3 direction = new Vector3(hor, 0, ver);
+
+		direction = direction.Rotated(
+			Vector3.Up,
+			pivot.Rotation.Y
+		);
+
+		Velocity = new Vector3(
+			direction.X * current,
+			Velocity.Y,
+			direction.Z * current
+		);
+
+		if (hor != 0 || ver != 0)
+		{
+			player.Rotation = new Vector3(
+				0,
+				Mathf.Atan2(direction.X, direction.Z),
+				0
+			);
+		}
+
+		MoveAndSlide();
+
+		if (jumping &&
+			IsOnFloor() &&
+			!animation.IsPlaying())
+		{
 			jumping = false;
 		}
-		
-		if(IsOnFloor() && !jumping){
-			if(hor != 0 || ver != 0){
-				if(candle){
-					animation.Play("Movement/Walk_Arm_Out", 1.0f);
-				}else{
-					animation.Play("Movement/Walk", 0.1f);
+
+		if (IsOnFloor() && !jumping)
+		{
+			if (hor != 0 || ver != 0)
+			{
+				if (candle)
+				{
+					animation.Play(
+						"Movement/Walk_Arm_Out",
+						1.0f
+					);
 				}
-			}else{
+				else
+				{
+					animation.Play(
+						"Movement/Walk",
+						0.1f
+					);
+				}
+			}
+			else
+			{
 				animation.Stop();
 			}
 		}
-	}
-	
-	public async void CollectItem(){
-		pickup = true;
-		animation.Play("Movement/PickUp", 0.1f);
-		await ToSignal(animation, AnimationPlayer.SignalName.AnimationFinished);
-		held.Show();
-		candle = true;
-		Tween turn = CreateTween();
-		turn.TweenProperty(pivot, "rotation:y", pivot.Rotation.Y + Mathf.Pi, 1.5f);
-		await ToSignal(turn, Tween.SignalName.Finished);
-		pickup = false;
-	}
-	
 
-public void Footstep()
+		// UPDATE FOOTSTEP AUDIO
+		UpdateFootsteps(delta, isSprinting);
+	}
+
+	private void UpdateFootsteps(
+		double delta,
+		bool isSprinting)
+	{
+		if (footstepAudio == null)
+		{
+			return;
+		}
+
+		Vector3 realVelocity = GetRealVelocity();
+
+		Vector2 horizontalVelocity = new Vector2(
+			realVelocity.X,
+			realVelocity.Z
+		);
+
+		bool isMoving =
+			horizontalVelocity.Length() > 0.1f;
+
+		if (!isMoving ||
+			!IsOnFloor() ||
+			jumping ||
+			pickup ||
+			IsDying)
+		{
+			StopFootsteps();
+			return;
+		}
+
+		float interval = isSprinting
+			? sprintStepInterval
+			: walkStepInterval;
+
+		footstepTimer -= (float)delta;
+
+		if (footstepTimer <= 0.0f)
+		{
+			footstepAudio.PitchScale =
+				(float)GD.RandRange(
+					minStepPitch,
+					maxStepPitch
+				);
+
+			footstepAudio.Play();
+
+			footstepTimer = interval;
+		}
+	}
+
+	private void StopFootsteps()
+	{
+		footstepTimer = 0.0f;
+
+		if (footstepAudio != null &&
+			footstepAudio.Playing)
+		{
+			footstepAudio.Stop();
+		}
+	}
+
+	
+	public async void CollectItem()
 {
-	// Only play when actually walking on the ground
-	if (!IsOnFloor() || jumping || IsDying)
+	// Prevent repeated collection.
+	if (pickup || candle || IsDying)
+	{
 		return;
+	}
 
-	Vector2 horizontalVelocity = new Vector2(
-		Velocity.X,
-		Velocity.Z
+	pickup = true;
+
+	StopFootsteps();
+
+	animation.Play("Movement/PickUp", 0.1f);
+
+	await ToSignal(
+		animation,
+		AnimationPlayer.SignalName.AnimationFinished
 	);
 
-	if (horizontalVelocity.Length() < 0.1f)
-		return;
+	held.Show();
 
-	// Avoid restarting a sound that is already playing
-	if (!footsteps.Playing)
-	{
-		footsteps.Play();
-	}
+	candle = true;
+
+	// PLAY ITEM PICKUP SOUND
+	pickupAudio?.Play();
+
+	Tween turn = CreateTween();
+
+	turn.TweenProperty(
+		pivot,
+		"rotation:y",
+		pivot.Rotation.Y + Mathf.Pi,
+		1.5f
+	);
+
+	await ToSignal(
+		turn,
+		Tween.SignalName.Finished
+	);
+
+	pickup = false;
 }
 
-	
-	
 }
+	
