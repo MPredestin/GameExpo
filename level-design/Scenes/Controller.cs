@@ -185,7 +185,7 @@ public partial class Controller : CharacterBody3D
 		}
 	}
 
-	private void StopFootsteps()
+	public void StopFootsteps()
 	{
 		footstepTimer = 0.0f;
 

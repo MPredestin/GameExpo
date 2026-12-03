@@ -24,6 +24,8 @@ public partial class Shadow : Area3D
 
 	public override void _Ready()
 	{
+		AddToGroup("ForestShadows");
+		
 		foreach (Node child in GetChildren())
 		{
 			if (child is MeshInstance3D ||
@@ -41,6 +43,22 @@ public partial class Shadow : Area3D
 
 		BodyEntered += OnBodyEntered;
 	}
+	
+	public void Rise(){
+		if(trigger){
+			return;
+		}
+		
+		trigger = true;
+		
+		foreach(Node child in GetChildren()){
+			if(child is MeshInstance3D || child is CsgPolygon3D){
+				Node3D mesh = (Node3D)child;
+				Tween rise = CreateTween();
+				rise.TweenProperty(mesh, "position:y", mesh.Position.Y + 1.5f, 2.0f);
+			}
+		}
+	}
 
 	private async void OnBodyEntered(Node3D body)
 	{
@@ -48,11 +66,7 @@ public partial class Shadow : Area3D
 			!trigger &&
 			!controller.IsDying)
 		{
-			trigger = true;
-
-			// Prevent other shadows from triggering death
-			controller.IsDying = true;
-
+			
 			// Select the message only once
 			int randomIndex = GD.RandRange(
 				0,
@@ -62,30 +76,21 @@ public partial class Shadow : Area3D
 			deathMessage.Text = deathMessages[randomIndex];
 
 			// Raise the shadows
-			foreach (Node child in GetChildren())
-			{
-				if (child is MeshInstance3D ||
-					child is CsgPolygon3D)
-				{
-					Node3D mesh = (Node3D)child;
-
-					Tween rise = CreateTween();
-
-					rise.TweenProperty(
-						mesh,
-						"position:y",
-						mesh.Position.Y + 1.5f,
-						2.0f
-					);
-				}
-			}
+			GetTree().CallGroup("ForestShadows", "Rise");
 
 			await ToSignal(
 				GetTree().CreateTimer(3.0),
 				SceneTreeTimer.SignalName.Timeout
 			);
-
+			
+			if(controller.IsDying){
+				return;
+			}
+			
+			controller.IsDying = true;
+			
 			// Disable player movement
+			controller.StopFootsteps();
 			controller.SetPhysicsProcess(false);
 
 			// Fade to black
