@@ -33,6 +33,7 @@ public partial class ShadowEnemy : Node3D
 
 	private Label runMessage;
 	private Tween runTween;
+	private Label deathMessage;
 
 	private bool started = false;
 	private bool chasing = false;
@@ -53,6 +54,7 @@ public partial class ShadowEnemy : Node3D
 
 		// Get the chase message.
 		runMessage = GetNode<Label>("ChaseUI/RunMessage");
+		deathMessage = fade.GetNode<Label>("DeathMessage");
 
 		runMessage.Text = "RUN.";
 
@@ -73,6 +75,7 @@ public partial class ShadowEnemy : Node3D
 		{
 			started = true;
 
+			player.StopFootsteps();
 			player.SetPhysicsProcess(false);
 
 			camera3D.MakeCurrent();
@@ -211,17 +214,19 @@ private void ShowRunMessage()
 
 	private async void Kill(Node3D body)
 	{
-		if (body == player && chasing && !dead)
+		if (body == player && chasing && !dead && !player.IsDying)
 		{
 			dead = true;
 			chasing = false;
-
+			player.IsDying = true;
+			
+			player.StopFootsteps();
 			player.SetPhysicsProcess(false);
 
 			// Remove the RUN message if the player dies.
 			runTween?.Kill();
 			runMessage.Hide();
-
+			deathMessage.Text = "You should have kept running.";
 			Tween tween = CreateTween();
 
 			tween.TweenProperty(
@@ -235,7 +240,11 @@ private void ShowRunMessage()
 				tween,
 				Tween.SignalName.Finished
 			);
-
+			await ToSignal(
+				GetTree().CreateTimer(3.0),
+				SceneTreeTimer.SignalName.Timeout
+			);
+			
 			GetTree().ReloadCurrentScene();
 		}
 	}

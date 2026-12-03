@@ -6,7 +6,6 @@ public partial class Controller : CharacterBody3D
 	[Export] public float speed = 3.0f;
 	[Export] public float sprint = 5.0f;
 	[Export] public float jump = 3.0f;
-	[Export] public float delay = 0.1f;
 	[Export] public Node3D held;
 
 	// FOOTSTEP SETTINGS
@@ -23,7 +22,6 @@ public partial class Controller : CharacterBody3D
 	private AnimationPlayer animation;
 	private Node3D player;
 	private bool jumping = false;
-	private float time = 0.0f;
 	private Node3D pivot;
 
 	public bool candle = false;
@@ -58,27 +56,12 @@ public partial class Controller : CharacterBody3D
 			Velocity += GetGravity() * (float)delta;
 		}
 
-		if (Input.IsActionJustPressed("jump") &&
-			IsOnFloor() && !jumping)
-		{
+		if (Input.IsActionPressed("jump") && IsOnFloor()){
 			jumping = true;
-			time = delay;
-
-			animation.Play("Movement/Jump", 0.1f);
-		}
-
-		if (time > 0)
-		{
-			time -= (float)delta;
-
-			if (time <= 0 && IsOnFloor())
-			{
-				Velocity = new Vector3(
-					Velocity.X,
-					jump,
-					Velocity.Z
-				);
-			}
+			Velocity = new Vector3(Velocity.X, jump, Velocity.Z);
+			
+			animation.Play("Movement/Jump", 0.0f);
+			animation.Seek(0.2f, true);
 		}
 
 		float hor = Input.GetAxis("left", "right");
@@ -118,23 +101,22 @@ public partial class Controller : CharacterBody3D
 
 		MoveAndSlide();
 
-		if (jumping &&
-			IsOnFloor() &&
-			!animation.IsPlaying())
-		{
+		if (jumping && IsOnFloor()){
 			jumping = false;
+			
+			if (candle){
+				animation.Stop();
+				animation.Play("Movement/Walk_Arm_Out", 0.0f);
+				animation.Advance(0);
+			}
 		}
 
 		if (IsOnFloor() && !jumping)
 		{
 			if (hor != 0 || ver != 0)
 			{
-				if (candle)
-				{
-					animation.Play(
-						"Movement/Walk_Arm_Out",
-						1.0f
-					);
+				if (candle){
+					animation.Play("Movement/Walk_Arm_Out", 0.0f);
 				}
 				else
 				{
@@ -203,7 +185,7 @@ public partial class Controller : CharacterBody3D
 		}
 	}
 
-	private void StopFootsteps()
+	public void StopFootsteps()
 	{
 		footstepTimer = 0.0f;
 
@@ -237,6 +219,12 @@ public partial class Controller : CharacterBody3D
 	held.Show();
 
 	candle = true;
+	
+	animation.Play("Movement/Jump", 0.0f);
+	animation.Advance(0);
+	animation.Play("Movement/Walk_Arm_Out", 0.0f);
+	animation.Advance(0);
+	animation.Pause();
 
 	// PLAY ITEM PICKUP SOUND
 	pickupAudio?.Play();

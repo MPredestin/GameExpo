@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://b4pt8m36o0jgj"]
+
+[ext_resource type="Shader" uid="uid://ds5snbv3iulvt" path="res://Scenes/MenuBackground.gdshader" id="1_1och7"]
+[ext_resource type="Script" uid="uid://br5q5atum1k4k" path="res://Scenes/PauseMenu.cs" id="1_vmyb1"]
+[ext_resource type="FontFile" uid="uid://cnknjrrilyxyg" path="res://Main Menu/GEORGIA.TTF" id="2_bpi0q"]
+[ext_resource type="Script" uid="uid://j358wtrhh1aa" path="res://Scenes/MenuButton.cs" id="3_bpi0q"]
+[ext_resource type="FontFile" uid="uid://d1ismdw2ujpum" path="res://Main Menu/GEORGIAI.TTF" id="3_vmyb1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_myy0f"]
+shader = ExtResource("1_1och7")
+
+[sub_resource type="LabelSettings" id="LabelSettings_sjs17"]
+font = ExtResource("2_bpi0q")
+font_size = 20
+font_color = Color(0.5882353, 0.6156863, 0.6392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_u8tnp"]
+line_spacing = 8.0
+font = ExtResource("2_bpi0q")
+font_size = 64
+font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_stj27"]
+font = ExtResource("3_vmyb1")
+font_size = 22
+font_color = Color(0.6509804, 0.6509804, 0.6509804, 1)
+
+[node name="PauseMenu" type="Control" unique_id=2141803499]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vmyb1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1842412792]
+material = SubResource("ShaderMaterial_myy0f")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03529412, 0.047058824, 0.07058824, 1)
+
+[node name="Header" type="Label" parent="." unique_id=1429045403]
+layout_mode = 0
+offset_left = 429.0
+offset_top = 108.0
+offset_right = 770.0
+offset_bottom = 132.0
+text = "THE SHADOW WITHIN"
+label_settings = SubResource("LabelSettings_sjs17")
+horizontal_alignment = 1
+
+[node name="TitleTop" type="Label" parent="." unique_id=669590714]
+layout_mode = 0
+offset_left = 381.0
+offset_top = 137.0
+offset_right = 819.0
+offset_bottom = 234.0
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_u8tnp")
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="." unique_id=729196789]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 222.0
+offset_right = 821.0
+offset_bottom = 224.0
+color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=490832202]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 247.0
+offset_right = 738.0
+offset_bottom = 519.0
+theme_override_constants/separation = 18
+
+[node name="Restart" type="Button" parent="Buttons" unique_id=1416571488]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("2_bpi0q")
+theme_override_font_sizes/font_size = 40
+text = "RESTART"
+flat = true
+script = ExtResource("3_bpi0q")
+
+[node name="Main Menu" type="Button" parent="Buttons" unique_id=11694681]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("2_bpi0q")
+theme_override_font_sizes/font_size = 40
+text = "MAIN MENU
+"
+flat = true
+script = ExtResource("3_bpi0q")
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=1397382928]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("2_bpi0q")
+theme_override_font_sizes/font_size = 40
+text = "QUIT"
+flat = true
+script = ExtResource("3_bpi0q")
+
+[node name="Footer" type="Label" parent="." unique_id=1198701155]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 510.0
+offset_right = 735.0
+offset_bottom = 536.0
+text = "Press ESC to Resume"
+label_settings = SubResource("LabelSettings_stj27")
+horizontal_alignment = 1

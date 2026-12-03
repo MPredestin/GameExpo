@@ -1,0 +1,403 @@
+[gd_scene format=3 uid="uid://caie2cupkm2ax"]
+
+[ext_resource type="Shader" uid="uid://ds5snbv3iulvt" path="res://Scenes/MenuBackground.gdshader" id="1_1ehe0"]
+[ext_resource type="Script" uid="uid://c3hx8yovygvbq" path="res://Scenes/MainMenu.cs" id="1_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://nngc8lfbh3o4" path="res://Main Menu/Game Expo poster (1).png" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://bcgf4x0s3og5n" path="res://Main Menu/Game Expo poster (4) (1).png" id="2_n45e2"]
+[ext_resource type="FontFile" uid="uid://cnknjrrilyxyg" path="res://Main Menu/GEORGIA.TTF" id="3_n45e2"]
+[ext_resource type="Texture2D" uid="uid://bv5pfwbv3bcs5" path="res://Main Menu/Game Expo poster (3) (1).png" id="3_opfnp"]
+[ext_resource type="FontFile" uid="uid://d1ismdw2ujpum" path="res://Main Menu/GEORGIAI.TTF" id="6_opfnp"]
+[ext_resource type="Script" uid="uid://j358wtrhh1aa" path="res://Scenes/MenuButton.cs" id="7_cp0ys"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e0p1x"]
+shader = ExtResource("1_1ehe0")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8pv2h"]
+line_spacing = 8.0
+font = ExtResource("3_n45e2")
+font_size = 64
+font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_yhxw7"]
+base_font = ExtResource("3_n45e2")
+spacing_glyph = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_opfnp"]
+line_spacing = 8.0
+font = SubResource("FontVariation_yhxw7")
+font_size = 90
+font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5kcx"]
+font = ExtResource("3_n45e2")
+font_size = 20
+font_color = Color(0.5882353, 0.6156863, 0.6392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_glja8"]
+font = ExtResource("6_opfnp")
+font_size = 22
+font_color = Color(0.6509804, 0.6509804, 0.6509804, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kx0fk"]
+font = ExtResource("3_n45e2")
+font_size = 42
+font_color = Color(0.77254903, 0.77254903, 0.77254903, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e0p1x"]
+line_spacing = 20.0
+font = ExtResource("3_n45e2")
+font_size = 30
+font_color = Color(0.77254903, 0.77254903, 0.77254903, 1)
+
+[sub_resource type="Animation" id="Animation_cp0ys"]
+resource_name = "Atmosphere"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShadowHand1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1368, -89.999985), Vector2(1351, -84.99996), Vector2(1368, -89.999985)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShadowHand2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(483.00003, 447), Vector2(457.99997, 428), Vector2(483.00003, 447)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShadowHand3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(538, 176), Vector2(571, 159), Vector2(538, 176)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Character:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(467, 125), Vector2(467, 100), Vector2(467, 125)]
+}
+
+[sub_resource type="Animation" id="Animation_yhxw7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShadowHand1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1368, -89.999985)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShadowHand2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(483.00003, 447)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShadowHand3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(538, 176)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Character:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(467, 125)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_trj04"]
+_data = {
+&"Atmosphere": SubResource("Animation_cp0ys"),
+&"RESET": SubResource("Animation_yhxw7")
+}
+
+[node name="MainMenu" type="Control" unique_id=1585998313]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yhxw7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=787031292]
+material = SubResource("ShaderMaterial_e0p1x")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03529412, 0.047058824, 0.07058824, 1)
+
+[node name="ShadowHand3" type="TextureRect" parent="." unique_id=1840280554]
+self_modulate = Color(0, 0, 0, 0.78431374)
+layout_mode = 0
+offset_left = 538.0
+offset_top = 176.0
+offset_right = 1832.0
+offset_bottom = 2171.0032
+rotation = -0.4239555
+scale = Vector2(-0.75, 0.75)
+texture = ExtResource("2_n45e2")
+
+[node name="ShadowHand2" type="TextureRect" parent="." unique_id=183368389]
+self_modulate = Color(0, 0, 0, 0.78431374)
+layout_mode = 0
+offset_left = 483.00003
+offset_top = 447.0
+offset_right = 1777.0
+offset_bottom = 2442.0056
+rotation = 0.5094793
+scale = Vector2(0.75, -0.75)
+texture = ExtResource("2_n45e2")
+
+[node name="ShadowHand1" type="TextureRect" parent="." unique_id=319579873]
+self_modulate = Color(0, 0, 0, 0.78431374)
+layout_mode = 0
+offset_left = 1368.0
+offset_top = -89.999985
+offset_right = 2662.0063
+offset_bottom = 1805.0
+rotation = -0.2556051
+scale = Vector2(-0.75, 0.75)
+texture = ExtResource("3_opfnp")
+
+[node name="Character" type="TextureRect" parent="." unique_id=2105543019]
+layout_mode = 0
+offset_left = 467.0
+offset_top = 125.0
+offset_right = 1215.0
+offset_bottom = 850.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_ce3w2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleTop" type="Label" parent="." unique_id=555516935]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 90.0
+offset_right = 503.0
+offset_bottom = 187.0
+text = "THE SHADOW"
+label_settings = SubResource("LabelSettings_8pv2h")
+
+[node name="TitleBottom" type="Label" parent="." unique_id=1761936479]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 150.0
+offset_right = 501.0
+offset_bottom = 264.0
+text = "WITHIN"
+label_settings = SubResource("LabelSettings_opfnp")
+
+[node name="Divider" type="ColorRect" parent="." unique_id=412283990]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 257.0
+offset_right = 515.0
+offset_bottom = 259.0
+color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+
+[node name="Header" type="Label" parent="." unique_id=1963598714]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 54.0
+offset_right = 406.0
+offset_bottom = 78.0
+text = "T E A M  9  ·  G A M E  E X P O  2 0 2 6"
+label_settings = SubResource("LabelSettings_k5kcx")
+
+[node name="Footer" type="Label" parent="." unique_id=1380148226]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 587.0
+offset_right = 320.0
+offset_bottom = 613.0
+text = "The light shall set you free"
+label_settings = SubResource("LabelSettings_glja8")
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=782039928]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 285.0
+offset_right = 365.0
+offset_bottom = 555.0
+theme_override_constants/separation = 18
+
+[node name="Play" type="Button" parent="Buttons" unique_id=125876758]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("3_n45e2")
+theme_override_font_sizes/font_size = 40
+text = "PLAY"
+flat = true
+alignment = 0
+script = ExtResource("7_cp0ys")
+
+[node name="Controls" type="Button" parent="Buttons" unique_id=195099950]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("3_n45e2")
+theme_override_font_sizes/font_size = 40
+text = "CONTROLS"
+flat = true
+alignment = 0
+script = ExtResource("7_cp0ys")
+
+[node name="Credits" type="Button" parent="Buttons" unique_id=645588518]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("3_n45e2")
+theme_override_font_sizes/font_size = 40
+text = "CREDITS"
+flat = true
+alignment = 0
+script = ExtResource("7_cp0ys")
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=1335819472]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("3_n45e2")
+theme_override_font_sizes/font_size = 40
+text = "QUIT"
+flat = true
+alignment = 0
+script = ExtResource("7_cp0ys")
+
+[node name="ControlsPanel" type="VBoxContainer" parent="." unique_id=1295091130]
+visible = false
+layout_mode = 0
+offset_left = 65.0
+offset_top = 292.0
+offset_right = 515.0
+offset_bottom = 632.0
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="ControlsPanel" unique_id=249528588]
+layout_mode = 2
+text = "CONTROLS"
+label_settings = SubResource("LabelSettings_kx0fk")
+
+[node name="Instructions" type="Label" parent="ControlsPanel" unique_id=769370725]
+layout_mode = 2
+text = "Movement - W, A, S, D
+Jump - Space
+Sprint - Shift
+Interact - E"
+label_settings = SubResource("LabelSettings_e0p1x")
+
+[node name="Back" type="Button" parent="ControlsPanel" unique_id=326175149]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("3_n45e2")
+theme_override_font_sizes/font_size = 40
+text = "BACK
+"
+flat = true
+alignment = 0
+script = ExtResource("7_cp0ys")
+
+[node name="CreditsPanel" type="VBoxContainer" parent="." unique_id=2118631439]
+visible = false
+layout_mode = 0
+offset_left = 65.0
+offset_top = 292.0
+offset_right = 515.0
+offset_bottom = 622.0
+theme_override_constants/separation = 30
+
+[node name="Heading" type="Label" parent="CreditsPanel" unique_id=1144916718]
+layout_mode = 2
+text = "CREDITS"
+label_settings = SubResource("LabelSettings_kx0fk")
+
+[node name="Members" type="Label" parent="CreditsPanel" unique_id=241343050]
+layout_mode = 2
+text = "Seamus Murray 
+David Serra
+Micaela Predestin"
+label_settings = SubResource("LabelSettings_e0p1x")
+
+[node name="Back" type="Button" parent="CreditsPanel" unique_id=914864635]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+theme_override_colors/font_focus_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0.47843137, 1)
+theme_override_fonts/font = ExtResource("3_n45e2")
+theme_override_font_sizes/font_size = 40
+text = "BACK
+"
+flat = true
+alignment = 0
+script = ExtResource("7_cp0ys")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=843872627]
+libraries/ = SubResource("AnimationLibrary_trj04")
+autoplay = &"Atmosphere"
