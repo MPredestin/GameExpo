@@ -4,6 +4,7 @@ using Godot;
 public partial class ShadowEnemy : Node3D
 {
 	[Export] public float speed = 4.0f;
+	[Export] public float respawnDistance = 8.0f;
 	[Export] public Controller player;
 	[Export] public Camera3D camera;
 	[Export] public ColorRect fade;
@@ -192,7 +193,7 @@ private void ShowRunMessage()
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (chasing && !dead)
+		if (chasing && !dead && !player.IsDying)
 		{
 			Vector3 direction =
 				player.GlobalPosition - GlobalPosition;
@@ -245,7 +246,18 @@ private void ShowRunMessage()
 				SceneTreeTimer.SignalName.Timeout
 			);
 			
-			GetTree().ReloadCurrentScene();
+			if(player.hasCheck){
+				GetTree().CallGroup("ForestShadows", "ResetShadows");
+				player.Respawn();
+				Vector3 behind = Vector3.Back.Rotated(Vector3.Up, player.checkpointRot);
+				GlobalPosition = player.GlobalPosition + behind * respawnDistance;
+				fade.Modulate = new Color(1, 1, 1, 0);
+				deathMessage.Text = "";
+				dead = false;
+				chasing = true;
+			}else{
+				GetTree().ReloadCurrentScene();
+			}
 		}
 	}
 	

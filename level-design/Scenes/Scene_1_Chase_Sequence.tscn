@@ -38,6 +38,7 @@
 [ext_resource type="AudioStream" uid="uid://d0pjb3rtdwrtc" path="res://sounds/dragon-studio-epic-dragon-roar-364481.mp3" id="36_28uit"]
 [ext_resource type="Script" uid="uid://dqpuamgr3tq35" path="res://Scenes/NextLevel.cs" id="37_d2fda"]
 [ext_resource type="PackedScene" uid="uid://b4pt8m36o0jgj" path="res://Scenes/pause_menu.tscn" id="38_m4tj5"]
+[ext_resource type="Script" uid="uid://coujmne112p05" path="res://Scenes/Checkpoint.cs" id="39_cj354"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
@@ -827,6 +828,15 @@ loop = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_f10x2"]
 size = Vector3(5.7768555, 1, 7.5397644)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_4hman"]
+size = Vector3(1, 1, 4.878418)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qp3nm"]
+size = Vector3(4.794922, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xg7q8"]
+size = Vector3(5.7746887, 1, 1)
+
 [node name="Forest Scene" type="Node3D" unique_id=956368932]
 
 [node name="Shadow Environment" type="Node3D" parent="." unique_id=1691938006]
@@ -882,7 +892,7 @@ shape = SubResource("BoxShape3D_5cyhg")
 
 [node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Shadow Environment/Shadows_Squares/Square2" unique_id=616795757]
 transform = Transform3D(-0.02112735, 0.1166131, 2.1837344e-08, 0, -5.101603e-09, 0.49999997, 0.51528245, 0.0047813114, 8.953637e-10, 55.76139, 0.20726943, -58.3769)
-polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.773177, 75.69712, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
+polygon = PackedVector2Array(-12.717595, -41.394974, -13.571095, -30.345291, -6.9946117, 1.920044, -6.8605604, 5.664448, -5.274616, 6.4782143, -4.964395, 15.072449, -7.1080937, 15.965282, -7.7044687, 18.305542, -8.904877, 21.684425, -8.453291, 35.61917, -6.7477984, 37.22325, -6.7498345, 48.14279, -8.878628, 50.527695, -8.7678995, 53.99518, -6.9742527, 55.107056, -6.492011, 64.03586, -7.042887, 70.04182, -13.922426, 69.28442, -14.122723, 76.461136, -14.191612, 81.44647, -11.837127, 84.39515, -9.89447, 89.0547, -6.1614676, 87.05435, -3.5602703, 86.41884, -0.9880028, 83.836075, 0.97883224, 84.76347, 1.9157858, 70.49838, 5.231474, -92.48787, -0.8400631, -94.59157, -5.0433636, -80.869644, -4.822073, -71.2554, -7.0205727, -64.54047, -8.872762, -56.075928, -9.301271, -52.463745, -11.409878, -44.262314)
 material = SubResource("ShaderMaterial_qsq5b")
 
 [node name="Square3" type="Area3D" parent="Shadow Environment/Shadows_Squares" unique_id=1797715390 node_paths=PackedStringArray("fade")]
@@ -2245,6 +2255,39 @@ shape = SubResource("BoxShape3D_f10x2")
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=465020080]
 
 [node name="PauseMenu" parent="PauseLayer" unique_id=2141803499 instance=ExtResource("38_m4tj5")]
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=2134580201]
+
+[node name="Checkpoint1" type="Area3D" parent="Checkpoints" unique_id=1876153750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.436983, 0.43843746, 0)
+script = ExtResource("39_cj354")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint1" unique_id=1553162728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003203392, 0, -0.8363925)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint1" unique_id=1767586589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0246582)
+shape = SubResource("BoxShape3D_4hman")
+
+[node name="Checkpoint2" type="Area3D" parent="Checkpoints" unique_id=715824971]
+transform = Transform3D(0.7639812, 0, 0.64523846, 0, 1, 0, -0.64523846, 0, 0.7639812, -75.27049, 0.4339733, 5.1364803)
+script = ExtResource("39_cj354")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint2" unique_id=969068630]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint2" unique_id=1035915394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1953125, 0, 0)
+shape = SubResource("BoxShape3D_qp3nm")
+
+[node name="Checkpoint3" type="Area3D" parent="Checkpoints" unique_id=1849098960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.738335, 0.46354103, -112.56608)
+script = ExtResource("39_cj354")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint3" unique_id=1196919292]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint3" unique_id=1552771164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18547058, 0, 0)
+shape = SubResource("BoxShape3D_xg7q8")
 
 [editable path="Bridge"]
 [editable path="Controller/Player"]

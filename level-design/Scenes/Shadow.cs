@@ -59,7 +59,22 @@ public partial class Shadow : Area3D
 			}
 		}
 	}
-
+	
+	public void ResetShadows(){
+		if(!trigger){
+			return;
+		}
+		
+		trigger = false;
+		
+		foreach(Node child in GetChildren()){
+			if(child is MeshInstance3D || child is CsgPolygon3D){
+				Node3D mesh = (Node3D)child;
+				mesh.Position -= new Vector3(0, 1.5f, 0);
+			}
+		}
+	}
+	
 	private async void OnBodyEntered(Node3D body)
 	{
 		if (body is Controller controller &&
@@ -114,7 +129,14 @@ public partial class Shadow : Area3D
 				SceneTreeTimer.SignalName.Timeout
 			);
 
-			GetTree().ReloadCurrentScene();
+			if(controller.hasCheck){
+				GetTree().CallGroup("ForestShadows", "ResetShadows");
+				controller.Respawn();
+				fade.Modulate = new Color(1, 1, 1, 0);
+				deathMessage.Text = "";
+			}else{
+				GetTree().ReloadCurrentScene();
+			}
 		}
 	}
 }

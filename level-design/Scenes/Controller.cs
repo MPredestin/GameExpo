@@ -27,6 +27,9 @@ public partial class Controller : CharacterBody3D
 	public bool candle = false;
 	private bool pickup = false;
 	public bool IsDying = false;
+	public Vector3 checkpointPos;
+	public float checkpointRot;
+	public bool hasCheck = false;
 
 	public override void _Ready()
 	{
@@ -246,5 +249,23 @@ public partial class Controller : CharacterBody3D
 	pickup = false;
 }
 
+	public void SetCheckpoint(Vector3 position){
+		checkpointPos = position;
+		checkpointRot = pivot.Rotation.Y;
+		hasCheck = true;
+	}
+	
+	public void Respawn(){
+		GlobalPosition = checkpointPos;
+		pivot.Rotation = new Vector3(pivot.Rotation.X, checkpointRot, pivot.Rotation.Z);
+		
+		Velocity = Vector3.Zero;
+		jumping = false;
+		pickup = false;
+		IsDying = false;
+		
+		StopFootsteps();
+		SetPhysicsProcess(true);
+	}
 }
 	
