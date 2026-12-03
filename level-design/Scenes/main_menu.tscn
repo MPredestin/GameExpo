@@ -18,13 +18,13 @@ font = ExtResource("3_n45e2")
 font_size = 64
 font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
 
-[sub_resource type="FontVariation" id="FontVariation_kx0fk"]
+[sub_resource type="FontVariation" id="FontVariation_yhxw7"]
 base_font = ExtResource("3_n45e2")
 spacing_glyph = 16
 
 [sub_resource type="LabelSettings" id="LabelSettings_opfnp"]
 line_spacing = 8.0
-font = SubResource("FontVariation_kx0fk")
+font = SubResource("FontVariation_yhxw7")
 font_size = 90
 font_color = Color(0.89411765, 0.8784314, 0.84705883, 1)
 
@@ -271,7 +271,7 @@ layout_mode = 0
 offset_left = 65.0
 offset_top = 285.0
 offset_right = 365.0
-offset_bottom = 545.0
+offset_bottom = 555.0
 theme_override_constants/separation = 18
 
 [node name="Play" type="Button" parent="Buttons" unique_id=125876758]
