@@ -6,6 +6,8 @@ public partial class Controller : CharacterBody3D{
 	[Export] public float jump = 3.0f;
 	[Export] public float delay = 0.1f;
 	[Export] public Node3D held;
+	[Export] public AudioStreamPlayer3D footsteps;
+	
 	
 	private AnimationPlayer animation;
 	private Node3D player;
@@ -25,9 +27,10 @@ public partial class Controller : CharacterBody3D{
 
 	public override void _PhysicsProcess(double delta){
 		if(pickup){
-			Velocity = Vector3.Zero;
-			return;
-		}
+		Velocity = Vector3.Zero;
+		footsteps.Stop();
+		return;
+	}
 		if(!IsOnFloor()){
 			Velocity += GetGravity() * (float)delta;
 		}
@@ -63,6 +66,20 @@ public partial class Controller : CharacterBody3D{
 		}
 		MoveAndSlide();
 		
+		// Stop footsteps when the player stops moving
+Vector2 horizontalVelocity = new Vector2(
+	Velocity.X,
+	Velocity.Z
+);
+
+if (horizontalVelocity.Length() < 0.1f ||
+	!IsOnFloor() ||
+	jumping ||
+	IsDying)
+{
+	footsteps.Stop();
+}
+		
 		if(jumping && IsOnFloor() && !animation.IsPlaying()){
 			jumping = false;
 		}
@@ -91,4 +108,29 @@ public partial class Controller : CharacterBody3D{
 		await ToSignal(turn, Tween.SignalName.Finished);
 		pickup = false;
 	}
+	
+
+public void Footstep()
+{
+	// Only play when actually walking on the ground
+	if (!IsOnFloor() || jumping || IsDying)
+		return;
+
+	Vector2 horizontalVelocity = new Vector2(
+		Velocity.X,
+		Velocity.Z
+	);
+
+	if (horizontalVelocity.Length() < 0.1f)
+		return;
+
+	// Avoid restarting a sound that is already playing
+	if (!footsteps.Playing)
+	{
+		footsteps.Play();
+	}
+}
+
+	
+	
 }
