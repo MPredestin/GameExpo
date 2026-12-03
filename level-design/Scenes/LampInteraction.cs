@@ -7,6 +7,8 @@ public partial class LampInteraction : Area3D
 	[Export] public SpotLight3D light2;
 	[Export] public bool startsOn = false;
 	[Export] public MeshInstance3D lightBeam;
+	
+	[Export] public AudioStreamPlayer3D flickerAudio;
 
 	// Flickering hint light.
 	[Export] public OmniLight3D hintLight;
@@ -154,32 +156,37 @@ public partial class LampInteraction : Area3D
 		}
 	}
 
-	private void UpdateLights()
+	
+private void UpdateLights()
+{
+	if (light1 != null)
 	{
-		if (light1 != null)
-		{
-			light1.Visible = lightIsOn;
-		}
-
-		if (light2 != null)
-		{
-			light2.Visible = lightIsOn;
-		}
-
-		if (lightBeam != null)
-		{
-			lightBeam.Visible = lightIsOn;
-		}
-
-		if (lightIsOn)
-		{
-			StopFlickering();
-		}
-		else
-		{
-			StartFlickering();
-		}
+		light1.Visible = lightIsOn;
 	}
+
+	if (light2 != null)
+	{
+		light2.Visible = lightIsOn;
+	}
+
+	if (lightBeam != null)
+	{
+		lightBeam.Visible = lightIsOn;
+	}
+
+	if (lightIsOn)
+	{
+		StopFlickering();
+	}
+	else
+	{
+		StartFlickering();
+	}
+
+	// NEW: Update the electrical sound.
+	UpdateFlickerAudio();
+}
+
 
 	private void StartFlickering()
 	{
@@ -206,4 +213,25 @@ public partial class LampInteraction : Area3D
 			hintLight.Hide();
 		}
 	}
+	
+	private void UpdateFlickerAudio()
+{
+	if (flickerAudio == null)
+	{
+		return;
+	}
+
+	if (!lightIsOn)
+	{
+		if (!flickerAudio.Playing)
+		{
+			flickerAudio.Play();
+		}
+	}
+	else
+	{
+		flickerAudio.Stop();
+	}
+}
+	
 }
