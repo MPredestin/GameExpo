@@ -14,6 +14,8 @@ public partial class ShadowEnemy : Node3D
 
 	[Export] public float musicFadeDuration = 2.0f;
 	[Export] public float chaseVolume = -8.0f;
+	
+	[Export] public AudioStreamPlayer screechAudio;
 
 	private Tween musicTween;
 
@@ -142,40 +144,48 @@ public partial class ShadowEnemy : Node3D
 		}
 	}
 
-	private void ShowRunMessage()
+	
+private void ShowRunMessage()
+{
+	runTween?.Kill();
+
+	runMessage.Modulate = new Color(1, 1, 1, 0);
+
+	runMessage.Show();
+
+	// Play the enemy screech.
+	if (screechAudio != null)
 	{
-		runTween?.Kill();
-
-		runMessage.Modulate = new Color(1, 1, 1, 0);
-
-		runMessage.Show();
-
-		runTween = CreateTween();
-
-		// Quickly fade in.
-		runTween.TweenProperty(
-			runMessage,
-			"modulate:a",
-			1.0f,
-			runFadeIn
-		);
-
-		// Keep the message visible.
-		runTween.TweenInterval(runMessageDuration);
-
-		// Slowly fade out.
-		runTween.TweenProperty(
-			runMessage,
-			"modulate:a",
-			0.0f,
-			runFadeOut
-		);
-
-		// Hide the message completely.
-		runTween.TweenCallback(
-			Callable.From(() => runMessage.Hide())
-		);
+		screechAudio.Play();
 	}
+
+	runTween = CreateTween();
+
+	// Quickly fade in.
+	runTween.TweenProperty(
+		runMessage,
+		"modulate:a",
+		1.0f,
+		runFadeIn
+	);
+
+	// Keep the message visible.
+	runTween.TweenInterval(runMessageDuration);
+
+	// Slowly fade out.
+	runTween.TweenProperty(
+		runMessage,
+		"modulate:a",
+		0.0f,
+		runFadeOut
+	);
+
+	// Hide the message completely.
+	runTween.TweenCallback(
+		Callable.From(() => runMessage.Hide())
+	);
+}
+
 
 	public override void _PhysicsProcess(double delta)
 	{

@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://bl0q5lp1jlgue" path="res://Scenes/ShadowEnemy.cs" id="29_5cyhg"]
 [ext_resource type="PackedScene" uid="uid://brde0212htsh8" path="res://Enemy/Enemy.fbx" id="30_4wcux"]
 [ext_resource type="AudioStream" uid="uid://c6ph7fxbdxvqh" path="res://sounds/dragon-studio-creepy-industrial-sounds-ambience-482892.mp3" id="35_5c072"]
+[ext_resource type="AudioStream" uid="uid://d0pjb3rtdwrtc" path="res://sounds/dragon-studio-epic-dragon-roar-364481.mp3" id="36_28uit"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
@@ -1855,7 +1856,7 @@ font = ExtResource("11_gjv1c")
 font_size = 356
 outline_size = 64
 
-[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade", "forestAmbience", "chaseMusic")]
+[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade", "forestAmbience", "chaseMusic", "screechAudio")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.8590355, 0, 0)
 script = ExtResource("29_5cyhg")
 speed = 4.5
@@ -1864,6 +1865,7 @@ camera = NodePath("../Controller/Pivot/SpringArm3D/Camera3D")
 fade = NodePath("../Death/Fade")
 forestAmbience = NodePath("../ForestAmbience")
 chaseMusic = NodePath("AudioStreamPlayer")
+screechAudio = NodePath("ScreechAudio")
 
 [node name="Enemy" parent="ShadowEnemy" unique_id=949078474 instance=ExtResource("30_4wcux")]
 transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, -0.10178074, 0.26923335, -0.005092621)
@@ -2060,6 +2062,10 @@ vertical_alignment = 1
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ShadowEnemy" unique_id=270690894]
 stream = ExtResource("35_5c072")
 volume_db = -8.0
+
+[node name="ScreechAudio" type="AudioStreamPlayer" parent="ShadowEnemy" unique_id=140509588]
+stream = ExtResource("36_28uit")
+volume_db = -5.0
 
 [node name="Tree collisions" type="Node3D" parent="." unique_id=1476321624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.669288, 4.5370407, 10.033625)
