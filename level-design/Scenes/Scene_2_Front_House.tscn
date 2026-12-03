@@ -38,6 +38,8 @@
 [ext_resource type="PackedScene" uid="uid://ioekv2lmap0y" path="res://Scenes/Scene_3_House.tscn" id="32_jp52p"]
 [ext_resource type="AudioStream" uid="uid://d2lcu8ajbi2s8" path="res://sounds/freesound_community-fluorescent-lamp-flickering-17625.mp3" id="33_w1kmc"]
 [ext_resource type="AudioStream" uid="uid://scgp8q3d1x5r" path="res://sounds/dragon-studio-light-switch-on-382714.mp3" id="34_vv63e"]
+[ext_resource type="AudioStream" uid="uid://bw7jwopgebrxc" path="res://sounds/u_o8xh7gwsrj-correct_answer_toy_bi-bling-476370.mp3" id="39_gh5k2"]
+[ext_resource type="Script" uid="uid://cckydtps4k607" path="res://Scenes/PuzzleCompleteAudio.cs" id="40_3xecm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jd7gx"]
 size = Vector3(0.710083, 1, 0.8413086)
@@ -1029,11 +1031,13 @@ light_color = Color(0.6156863, 0.6862745, 0.8784314, 1)
 light_energy = 0.7
 shadow_enabled = true
 
-[node name="Controller" type="CharacterBody3D" parent="." unique_id=198425204 node_paths=PackedStringArray("held")]
+[node name="Controller" type="CharacterBody3D" parent="." unique_id=198425204 node_paths=PackedStringArray("held", "footstepAudio", "pickupAudio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.98506, 0, -0.8810024)
 script = ExtResource("13_sqqo3")
 jump = 5.0
 held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
+footstepAudio = NodePath("FootstepAudio")
+pickupAudio = NodePath("PickupAudio")
 
 [node name="Player" parent="Controller" unique_id=437103942 instance=ExtResource("14_urhtc")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
@@ -2485,6 +2489,12 @@ outline_size = 64
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/LevelTransition" unique_id=132707033]
 transform = Transform3D(0.049999993, 0, 4.9763186e-21, -1.0214052e-13, 0.049998764, -1.3322676e-15, -2.646978e-21, -1.0791368e-13, 0.049999986, 0.000899641, 0.012524426, 0.0029571524)
 shape = SubResource("BoxShape3D_xdjoq")
+
+[node name="PuzzleCompleteAudio" type="AudioStreamPlayer" parent="Door" unique_id=1027325004 node_paths=PackedStringArray("shadowBlockage")]
+stream = ExtResource("39_gh5k2")
+volume_db = -5.0
+script = ExtResource("40_3xecm")
+shadowBlockage = NodePath("../ShadowBlockage")
 
 [node name="ChapterTransition" type="CanvasLayer" parent="." unique_id=421782]
 layer = 100
