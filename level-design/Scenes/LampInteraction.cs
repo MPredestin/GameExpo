@@ -1,4 +1,3 @@
-
 using Godot;
 
 public partial class LampInteraction : Area3D
@@ -7,8 +6,10 @@ public partial class LampInteraction : Area3D
 	[Export] public SpotLight3D light2;
 	[Export] public bool startsOn = false;
 	[Export] public MeshInstance3D lightBeam;
-	
+
+	// AUDIO SETTINGS
 	[Export] public AudioStreamPlayer3D flickerAudio;
+	[Export] public AudioStreamPlayer3D switchAudio;
 
 	// Flickering hint light.
 	[Export] public OmniLight3D hintLight;
@@ -148,45 +149,48 @@ public partial class LampInteraction : Area3D
 		if (playerIsClose &&
 			@event.IsActionPressed("interact"))
 		{
+			// Toggle the lamp.
 			lightIsOn = !lightIsOn;
 
+			// Update lights and flickering audio.
 			UpdateLights();
+
+			// NEW: Play the switch sound.
+			PlaySwitchSound();
 
 			GetViewport().SetInputAsHandled();
 		}
 	}
 
-	
-private void UpdateLights()
-{
-	if (light1 != null)
+	private void UpdateLights()
 	{
-		light1.Visible = lightIsOn;
-	}
+		if (light1 != null)
+		{
+			light1.Visible = lightIsOn;
+		}
 
-	if (light2 != null)
-	{
-		light2.Visible = lightIsOn;
-	}
+		if (light2 != null)
+		{
+			light2.Visible = lightIsOn;
+		}
 
-	if (lightBeam != null)
-	{
-		lightBeam.Visible = lightIsOn;
-	}
+		if (lightBeam != null)
+		{
+			lightBeam.Visible = lightIsOn;
+		}
 
-	if (lightIsOn)
-	{
-		StopFlickering();
-	}
-	else
-	{
-		StartFlickering();
-	}
+		if (lightIsOn)
+		{
+			StopFlickering();
+		}
+		else
+		{
+			StartFlickering();
+		}
 
-	// NEW: Update the electrical sound.
-	UpdateFlickerAudio();
-}
-
+		// Update the electrical buzzing sound.
+		UpdateFlickerAudio();
+	}
 
 	private void StartFlickering()
 	{
@@ -213,25 +217,41 @@ private void UpdateLights()
 			hintLight.Hide();
 		}
 	}
-	
-	private void UpdateFlickerAudio()
-{
-	if (flickerAudio == null)
-	{
-		return;
-	}
 
-	if (!lightIsOn)
+	private void UpdateFlickerAudio()
 	{
-		if (!flickerAudio.Playing)
+		if (flickerAudio == null)
 		{
-			flickerAudio.Play();
+			return;
+		}
+
+		if (!lightIsOn)
+		{
+			if (!flickerAudio.Playing)
+			{
+				flickerAudio.Play();
+			}
+		}
+		else
+		{
+			flickerAudio.Stop();
 		}
 	}
-	else
+
+	// NEW: Play the electrical switch sound.
+	private void PlaySwitchSound()
 	{
-		flickerAudio.Stop();
+		if (switchAudio == null)
+		{
+			return;
+		}
+
+		// Slight pitch variation for a natural sound.
+		switchAudio.PitchScale = random.RandfRange(
+			0.95f,
+			1.05f
+		);
+
+		switchAudio.Play();
 	}
-}
-	
 }
