@@ -92,14 +92,9 @@ public partial class Controller : CharacterBody3D
 			Velocity.Y,
 			direction.Z * current
 		);
-
-		if (hor != 0 || ver != 0)
-		{
-			player.Rotation = new Vector3(
-				0,
-				Mathf.Atan2(direction.X, direction.Z),
-				0
-			);
+		
+		if (hor != 0 || ver != 0){
+			player.Rotation = new Vector3(0, Mathf.Atan2(direction.X, direction.Z), 0);
 		}
 
 		MoveAndSlide();
@@ -258,7 +253,6 @@ public partial class Controller : CharacterBody3D
 	public void Respawn(){
 		GlobalPosition = checkpointPos;
 		pivot.Rotation = new Vector3(pivot.Rotation.X, checkpointRot, pivot.Rotation.Z);
-		
 		Velocity = Vector3.Zero;
 		jumping = false;
 		pickup = false;
