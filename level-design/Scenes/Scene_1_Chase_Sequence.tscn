@@ -832,7 +832,7 @@ size = Vector3(5.7768555, 1, 7.5397644)
 size = Vector3(1, 1, 4.878418)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qp3nm"]
-size = Vector3(4.794922, 1, 1)
+size = Vector3(6.2421875, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xg7q8"]
 size = Vector3(5.7746887, 1, 1)
@@ -2276,7 +2276,7 @@ script = ExtResource("39_cj354")
 [node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint2" unique_id=969068630]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint2" unique_id=1035915394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1953125, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37500763, 0, 0)
 shape = SubResource("BoxShape3D_qp3nm")
 
 [node name="Checkpoint3" type="Area3D" parent="Checkpoints" unique_id=1849098960]
