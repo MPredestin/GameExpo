@@ -8,8 +8,10 @@
 [ext_resource type="Animation" uid="uid://bk41agejdcp7q" path="res://Player/Animations/PickUp.res" id="6_12yoi"]
 [ext_resource type="Animation" uid="uid://c4v4re8u2l4ta" path="res://Player/Animations/Walk.res" id="7_j61ux"]
 [ext_resource type="Animation" uid="uid://dbluuy6eoflal" path="res://Player/Animations/Walk_Arm_Out.res" id="8_gbnlv"]
+[ext_resource type="PackedScene" uid="uid://dmuy0y3wpfq6w" path="res://AssetsGameExpo/AssetsGameExpo/Kitchen/knife.tscn" id="9_08n06"]
 [ext_resource type="Script" uid="uid://tqegr8txc468" path="res://Scenes/ChapterIntro.cs" id="9_12yoi"]
 [ext_resource type="FontFile" uid="uid://didq3yfd64yu7" path="res://Text/Amatic-Bold.ttf" id="10_j61ux"]
+[ext_resource type="Script" uid="uid://tilvro1q3mve" path="res://Scenes/SceneTrigger.cs" id="12_gbnlv"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qlbh3"]
 _data = {
@@ -30,15 +32,23 @@ size = Vector3(32.360428, 0.019104004, 22.044785)
 size = Vector3(32.243546, 3.067505, 0.1439209)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rdigy"]
-size = Vector3(0.33374023, 3.0830688, 21.398926)
+size = Vector3(1.2509155, 3.0830688, 15.234131)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1tmf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jmgk"]
+size = Vector3(5.9276123, 1.1787109, 6.6049194)
 
 [node name="Scene_3_House" type="Node3D" unique_id=201981389]
 
+[node name="knife" parent="." unique_id=2031484976 instance=ExtResource("9_08n06")]
+transform = Transform3D(0.048553552, -0.0022056121, 0.011734076, 0.011215477, -0.00842691, -0.04799167, 0.00409466, 0.049235377, -0.0076883864, -5.3382316, 0.8729596, -9.931355)
+
 [node name="Sketchfab_Scene" parent="." unique_id=665476195 instance=ExtResource("1_7o5ir")]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 1.6, 0)
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0.010778904, 1.6089863, 0.019578457)
 
 [node name="Controller" type="CharacterBody3D" parent="." unique_id=211803119 node_paths=PackedStringArray("held")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9686997, 0.027021646, 10.349138)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9686997, 0.027021646, 8.134742)
 script = ExtResource("2_2n5i3")
 jump = 5.0
 held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
@@ -46,7 +56,7 @@ held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
 [node name="Player" parent="Controller" unique_id=1463217863 instance=ExtResource("3_vfojf")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
 
-[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1463217863, 2129189211) index="0" unique_id=1444481632]
+[node name="GeneralSkeleton" parent="Controller/Player/QuickRigCharacter_Reference" parent_id_path=PackedInt32Array(1463217863, 34844876) index="0" unique_id=844265688]
 transform = Transform3D(0.9994421, -0.033398293, 0, 0.033398293, 0.9994421, 0, 0, 0, 1, 0, 0, 0)
 bones/0/position = Vector3(-9.965944e-05, 0.069898054, -0.0015578619)
 bones/0/rotation = Quaternion(-0.0025692615, 0.00015906226, -0.02349888, 0.9997206)
@@ -74,7 +84,7 @@ bones/19/rotation = Quaternion(-0.024425924, -0.65055597, 0.09679958, 0.7528681)
 bones/20/rotation = Quaternion(0.010830931, -0.0031836643, 0.00152154, 0.9999352)
 bones/21/rotation = Quaternion(0.013540791, 0.0054621883, -0.050066844, 0.99863917)
 
-[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=49130593]
+[node name="polySurface132" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="0" unique_id=1698501810]
 transform = Transform3D(0.99966615, -0.02034584, -0.015921637, 0.019933196, 0.9994719, -0.0256612, 0.016435333, 0.025335262, 0.9995439, 0.0003862429, 0.08933286, -0.0021691625)
 
 [node name="Hold" type="BoneAttachment3D" parent="Controller/Player/QuickRigCharacter_Reference/GeneralSkeleton" index="2" unique_id=1153200710]
@@ -95,7 +105,7 @@ shadow_enabled = true
 shadow_opacity = 0.4
 omni_attenuation = 1.5
 
-[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=1497595617]
+[node name="AnimationPlayer" parent="Controller/Player" index="17" unique_id=257962411]
 libraries/Movement = SubResource("AnimationLibrary_qlbh3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Controller" unique_id=1723292384]
@@ -151,7 +161,14 @@ shape = SubResource("BoxShape3D_rdigy")
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=85867248]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=2046711713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.132294, 1.5660095, 0.024902344)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1151466, 1.5660095, 3.1072998)
+shape = SubResource("BoxShape3D_rdigy")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=1883827680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4096327, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=75356489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1151466, 1.5660095, 3.1072998)
 shape = SubResource("BoxShape3D_rdigy")
 
 [node name="ChapterIntro" type="CanvasLayer" parent="." unique_id=897403711 node_paths=PackedStringArray("fade", "chapterTitle")]
@@ -180,8 +197,31 @@ theme_override_colors/font_color = Color(0.99999994, 0.42446062, 0.18751979, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_j61ux")
 theme_override_font_sizes/font_size = 64
-text = "you scaped...?"
+text = "you escaped...?"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1089773514]
+transform = Transform3D(4.1348033, 0, 0, 0, 1, 0, 0, 0, 1.1777104, -6.156779, 0.5046332, -10.16221)
+script = ExtResource("12_gbnlv")
+TargetScenePath = "uid://d621iq648cmy"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1260607603]
+shape = SubResource("BoxShape3D_u1tmf")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=124032031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.351318, 0.8659886, -6.8087263)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=13763947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.066928, -0.08935547, 2.8024597)
+shape = SubResource("BoxShape3D_7jmgk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1397608056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4781227, 3.0781, -9.31935)
+light_color = Color(1, 0.6666667, 0.5686275, 1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=251660194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0741093, 2.2084644, 0.0431509)
+light_color = Color(1, 0.6666667, 0.5686275, 1)
 
 [editable path="Controller/Player"]
