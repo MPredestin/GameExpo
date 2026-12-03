@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cj3s40yt8amuu" path="res://Pickup/CandleThatPlayerHolds.glb" id="17_jma5l"]
 [ext_resource type="Script" uid="uid://dgbfv3fev6w" path="res://Pickup/CollectibleItem.cs" id="18_itwnv"]
 [ext_resource type="AudioStream" uid="uid://7t88k3ukvt25" path="res://sounds/mollyroselee-walking-on-gravel-468536.mp3" id="18_sxcpx"]
+[ext_resource type="AudioStream" uid="uid://b61monjfjrg23" path="res://sounds/freesound_community-item-equip-6904.mp3" id="19_f3l6p"]
 [ext_resource type="PackedScene" uid="uid://cn70a8xsosb0x" path="res://Shadows/bridge.fbx" id="22_bsa6u"]
 [ext_resource type="Texture2D" uid="uid://c7r61nj7hiyn8" path="res://Shadows/standardSurface1_Base_color.png" id="23_qo8df"]
 [ext_resource type="FontFile" uid="uid://defs1ep1glu4c" path="res://Text/AmaticSC-Regular.ttf" id="25_2ndj3"]
@@ -33,6 +34,7 @@
 [ext_resource type="Script" uid="uid://dr4e71nw3io3y" path="res://Scenes/Burn.cs" id="27_p6ipc"]
 [ext_resource type="Script" uid="uid://bl0q5lp1jlgue" path="res://Scenes/ShadowEnemy.cs" id="29_5cyhg"]
 [ext_resource type="PackedScene" uid="uid://brde0212htsh8" path="res://Enemy/Enemy.fbx" id="30_4wcux"]
+[ext_resource type="AudioStream" uid="uid://c6ph7fxbdxvqh" path="res://sounds/dragon-studio-creepy-industrial-sounds-ambience-482892.mp3" id="35_5c072"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfj3x"]
 size = Vector3(60.595367, 1, 57.237)
@@ -1577,12 +1579,13 @@ displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="Controller" type="CharacterBody3D" parent="." unique_id=1929845130 node_paths=PackedStringArray("held", "footstepAudio")]
+[node name="Controller" type="CharacterBody3D" parent="." unique_id=1929845130 node_paths=PackedStringArray("held", "footstepAudio", "pickupAudio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0723579, 0, 64.94025)
 script = ExtResource("7_xkfbs")
 jump = 5.0
 held = NodePath("Player/QuickRigCharacter_Reference/GeneralSkeleton/Hold/Held")
 footstepAudio = NodePath("FootstepAudio")
+pickupAudio = NodePath("PickupAudio")
 
 [node name="Player" parent="Controller" unique_id=1920658429 instance=ExtResource("7_m2ss2")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.00968802, 5.9604645e-08, 0.14561462)
@@ -1654,6 +1657,10 @@ current = true
 stream = ExtResource("18_sxcpx")
 volume_db = -8.0
 max_distance = 20.0
+
+[node name="PickupAudio" type="AudioStreamPlayer3D" parent="Controller" unique_id=1209569530]
+stream = ExtResource("19_f3l6p")
+volume_db = -5.0
 
 [node name="Tutorials" type="Node3D" parent="." unique_id=1735133881]
 
@@ -1848,13 +1855,15 @@ font = ExtResource("11_gjv1c")
 font_size = 356
 outline_size = 64
 
-[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade")]
+[node name="ShadowEnemy" type="Node3D" parent="." unique_id=513910165 node_paths=PackedStringArray("player", "camera", "fade", "forestAmbience", "chaseMusic")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.8590355, 0, 0)
 script = ExtResource("29_5cyhg")
 speed = 4.5
 player = NodePath("../Controller")
 camera = NodePath("../Controller/Pivot/SpringArm3D/Camera3D")
 fade = NodePath("../Death/Fade")
+forestAmbience = NodePath("../ForestAmbience")
+chaseMusic = NodePath("AudioStreamPlayer")
 
 [node name="Enemy" parent="ShadowEnemy" unique_id=949078474 instance=ExtResource("30_4wcux")]
 transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, -0.10178074, 0.26923335, -0.005092621)
@@ -2047,6 +2056,10 @@ theme_override_font_sizes/font_size = 64
 text = "Run."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ShadowEnemy" unique_id=270690894]
+stream = ExtResource("35_5c072")
+volume_db = -8.0
 
 [node name="Tree collisions" type="Node3D" parent="." unique_id=1476321624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.669288, 4.5370407, 10.033625)

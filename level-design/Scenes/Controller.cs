@@ -15,6 +15,8 @@ public partial class Controller : CharacterBody3D
 	[Export] public float sprintStepInterval = 0.3f;
 	[Export] public float minStepPitch = 0.9f;
 	[Export] public float maxStepPitch = 1.1f;
+	
+	[Export] public AudioStreamPlayer3D pickupAudio;
 
 	private float footstepTimer = 0.0f;
 
@@ -212,38 +214,49 @@ public partial class Controller : CharacterBody3D
 		}
 	}
 
+	
 	public async void CollectItem()
+{
+	// Prevent repeated collection.
+	if (pickup || candle || IsDying)
 	{
-		pickup = true;
-
-		StopFootsteps();
-
-		animation.Play("Movement/PickUp", 0.1f);
-
-		await ToSignal(
-			animation,
-			AnimationPlayer.SignalName.AnimationFinished
-		);
-
-		held.Show();
-
-		candle = true;
-
-		Tween turn = CreateTween();
-
-		turn.TweenProperty(
-			pivot,
-			"rotation:y",
-			pivot.Rotation.Y + Mathf.Pi,
-			1.5f
-		);
-
-		await ToSignal(
-			turn,
-			Tween.SignalName.Finished
-		);
-
-		pickup = false;
+		return;
 	}
+
+	pickup = true;
+
+	StopFootsteps();
+
+	animation.Play("Movement/PickUp", 0.1f);
+
+	await ToSignal(
+		animation,
+		AnimationPlayer.SignalName.AnimationFinished
+	);
+
+	held.Show();
+
+	candle = true;
+
+	// PLAY ITEM PICKUP SOUND
+	pickupAudio?.Play();
+
+	Tween turn = CreateTween();
+
+	turn.TweenProperty(
+		pivot,
+		"rotation:y",
+		pivot.Rotation.Y + Mathf.Pi,
+		1.5f
+	);
+
+	await ToSignal(
+		turn,
+		Tween.SignalName.Finished
+	);
+
+	pickup = false;
+}
+
 }
 	
